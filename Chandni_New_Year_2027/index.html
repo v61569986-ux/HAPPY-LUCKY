@@ -1,0 +1,2783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10091e">
+  <meta name="description" content="A little universe made just for Chandni. Happy New Year 2027!">
+  <title>For Chandni ✨ | Happy New Year 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #10091e;
+      --plum: #211233;
+      --lavender: #d7c3f5;
+      --gold: #f3d49a;
+      --pink: #f6b9d1;
+      --text: #fff8f1;
+      --muted: #d4c7df;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 30px; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% 100%, #482345 0, transparent 53%),
+        radial-gradient(ellipse at 8% 30%, #21153f 0, transparent 42%),
+        var(--night);
+      color: var(--text);
+      font: 16px/1.7 var(--sans);
+    }
+    body.intro-open { overflow: hidden; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; }
+    ::selection { background: #e5c4ff55; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+    #stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .ambient {
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 38%, transparent 20%, #09061166 100%);
+    }
+    .ambient::before, .ambient::after {
+      content: "";
+      position: absolute;
+      width: 35vw;
+      height: 35vw;
+      min-width: 260px;
+      min-height: 260px;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: .16;
+      animation: aurora 16s ease-in-out infinite alternate;
+    }
+    .ambient::before { top: 10%; left: -12%; background: #9568ff; }
+    .ambient::after { right: -14%; bottom: 8%; background: #ff8eaf; animation-delay: -7s; }
+    main { position: relative; z-index: 1; }
+    section {
+      min-height: 90svh;
+      display: grid;
+      place-items: center;
+      position: relative;
+      padding: 100px 24px;
+      text-align: center;
+      isolation: isolate;
+    }
+    .wrap { width: min(940px, 100%); margin-inline: auto; }
+    .narrow { max-width: 740px; }
+    .eyebrow {
+      color: var(--lavender);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .3em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, .serif { font-family: var(--serif); font-weight: 400; }
+    h1 { font-size: clamp(52px, 10vw, 106px); letter-spacing: -.045em; line-height: .99; margin: 20px 0; }
+    h1 .year { color: var(--gold); display: block; font-size: .73em; letter-spacing: .12em; margin-bottom: 18px; }
+    h1 .name { color: #fff5eb; display: block; text-shadow: 0 0 50px #e4b7ff55; }
+    h2 { font-size: clamp(37px, 7vw, 65px); line-height: 1.08; letter-spacing: -.035em; margin: 14px 0 20px; }
+    h3 { font-size: 24px; }
+    p { color: var(--muted); }
+    .lead { max-width: 620px; margin: 0 auto; font-size: clamp(17px, 2.4vw, 21px); }
+    .gold { color: var(--gold); text-shadow: 0 0 25px #f1d29a55; }
+    .rose { color: var(--pink); }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 13px 23px;
+      border: 1px solid #f3d49a88;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f3d49a24, #fff8f109);
+      box-shadow: 0 0 28px #f3d49a19, inset 0 1px #fff5;
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+    .button:hover { transform: translateY(-3px); background-color: #ffffff10; box-shadow: 0 8px 36px #f3d49a2b; }
+    .button.primary { color: #21172a; background: linear-gradient(120deg, #fff0c8, #eac1d7); border: 0; font-weight: 700; }
+    .button.subtle { border-color: #dfc7ec55; background: #ffffff08; }
+    .button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse at 50% 54%, #35204d88, transparent 52%),
+        radial-gradient(ellipse at 50% 100%, #582854 0, #201333 42%, #10091e 82%);
+      text-align: center;
+      transition: opacity 1s ease, visibility 1s ease, transform 1s ease;
+    }
+    .intro.is-gone { opacity: 0; visibility: hidden; transform: scale(1.04); }
+    .intro-content { position: relative; z-index: 2; width: min(650px, 100%); animation: rise-in 1.1s both; }
+    .moon {
+      position: relative;
+      display: block;
+      width: clamp(80px, 15vw, 126px);
+      aspect-ratio: 1;
+      margin: 0 auto 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 31%, #fffef1 0 2%, #fff0cb 18%, #e8c9ff 65%, #b591d8 100%);
+      box-shadow: 0 0 35px #e7c9ff99, 0 0 110px #dab4ff55, inset -12px -8px 25px #8e6e9a55;
+      animation: moon-breathe 5s ease-in-out infinite;
+    }
+    .moon::after {
+      content: "";
+      position: absolute;
+      width: 112%;
+      height: 112%;
+      left: -6%;
+      top: -6%;
+      border: 1px solid #f2d89b55;
+      border-radius: 50%;
+      transform: rotate(-24deg) scaleY(.35);
+    }
+    .intro h1 { font-size: clamp(43px, 8vw, 74px); line-height: 1.12; margin: 0 0 12px; }
+    .intro p { font-family: var(--serif); font-size: clamp(19px, 3vw, 25px); margin: 0 auto 26px; }
+    .intro .arrow-hint { display: block; margin-top: 34px; font-size: 12px; letter-spacing: .08em; color: #e1d3eb; animation: bob 1.8s ease-in-out infinite; }
+    .intro .arrow-hint span { display: block; font-size: 22px; color: var(--gold); }
+    .orbit-star { position: absolute; color: var(--gold); animation: twinkle 2.3s ease-in-out infinite alternate; }
+    .orbit-star.one { top: 10%; left: 18%; font-size: 20px; }
+    .orbit-star.two { top: 19%; right: 15%; animation-delay: .6s; }
+    .orbit-star.three { bottom: 16%; left: 13%; animation-delay: 1.1s; }
+    .orbit-star.four { bottom: 24%; right: 19%; font-size: 19px; animation-delay: .3s; }
+
+    .hero { min-height: 100svh; overflow: hidden; }
+    .hero .wrap { padding: 50px 0; }
+    .hero-note { margin: 28px auto; font-family: var(--serif); font-size: clamp(18px, 2.7vw, 23px); font-style: italic; }
+    .hero-deco { font-size: 25px; letter-spacing: 18px; margin-top: 27px; animation: twinkle 2.5s ease-in-out infinite alternate; }
+    .scroll-cue { position: absolute; bottom: 30px; font-size: 11px; letter-spacing: .14em; color: #dacde7; text-decoration: none; animation: bob 2s ease-in-out infinite; }
+
+    .glass {
+      border: 1px solid #ffffff20;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #ffffff12, #ffffff06);
+      box-shadow: 0 28px 90px #07040d4d, inset 0 1px #ffffff18;
+      backdrop-filter: blur(16px);
+    }
+    .letter-wrap { max-width: 680px; margin: 35px auto 0; }
+    .envelope {
+      position: relative;
+      min-height: 210px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 30px;
+      border: 1px solid #f2d39b66;
+      border-radius: 16px;
+      background: linear-gradient(150deg, #563b66, #31213f 68%, #241a37);
+      box-shadow: 0 20px 60px #06030a55, inset 0 1px #fff3;
+      transition: min-height .8s ease, border-radius .5s ease;
+    }
+    .envelope::before, .envelope::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      width: 51%;
+      height: 75%;
+      background: linear-gradient(145deg, #d0a8c833, #f3d49a15);
+      z-index: 1;
+    }
+    .envelope::before { left: 0; clip-path: polygon(0 100%, 100% 0, 100% 100%); }
+    .envelope::after { right: 0; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+    .envelope-flap {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 57%;
+      z-index: 2;
+      background: linear-gradient(160deg, #9a7099, #513957);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      transition: transform .8s ease, opacity .5s ease;
+    }
+    .seal {
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      z-index: 3;
+      display: grid;
+      width: 48px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid #fff5;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #efd19b, #c985a7);
+      color: #4a2d4d;
+      font-size: 20px;
+      box-shadow: 0 2px 12px #10091e55;
+      transform: translate(-50%, -50%);
+      transition: opacity .35s ease, transform .35s ease;
+    }
+    .letter-open-button { position: relative; z-index: 4; }
+    .letter-paper {
+      position: relative;
+      z-index: 0;
+      width: min(100%, 600px);
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 28px;
+      opacity: 0;
+      text-align: left;
+      transform: translateY(28px);
+      transition: max-height 1.1s ease, opacity .7s ease .25s, transform .8s ease .2s, padding .8s ease;
+    }
+    .envelope.is-open {
+      min-height: 0;
+      align-items: start;
+      padding: 0;
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+    }
+    .envelope.is-open .envelope-flap { transform: rotateX(180deg); opacity: 0; pointer-events: none; }
+    .envelope.is-open .seal { opacity: 0; transform: translate(-50%, -50%) scale(.5); }
+    .envelope.is-open .letter-open-button { display: none; }
+    .envelope.is-open .letter-paper {
+      z-index: 3;
+      max-height: 1200px;
+      padding: clamp(24px, 5vw, 46px);
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .letter-paper.glass { border-color: #f3d49a44; }
+    .letter-paper p { font-family: var(--serif); font-size: clamp(17px, 2.3vw, 20px); line-height: 1.85; color: #f4eaf5; }
+    .letter-paper .salutation { color: var(--gold); }
+    .signature { margin-top: 30px; text-align: right; color: var(--gold); font: italic 22px var(--serif); }
+
+    .memories { min-height: 100svh; }
+    .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 22px); margin: 42px 0 24px; }
+    .polaroid {
+      position: relative;
+      padding: 10px 10px 15px;
+      background: #fffaf3;
+      color: #423047;
+      box-shadow: 0 16px 38px #05030a66;
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+    .polaroid:hover { z-index: 2; transform: rotate(0) translateY(-9px) scale(1.045); box-shadow: 0 24px 48px #05030a88; }
+    .photo-frame {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 35%, #f1d9cb 0 7%, transparent 7.5%),
+        linear-gradient(145deg, #81628e, #c98eaa 55%, #f0cda0);
+    }
+    .photo-frame::after { content: "✦"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff9; font-size: 30px; pointer-events: none; }
+    .photo-frame.has-photo::after { content: none; }
+    .photo-frame img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .polaroid figcaption { padding: 11px 2px 0; font: italic clamp(12px, 1.5vw, 16px)/1.35 var(--serif); }
+    .upload-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 5px 8px;
+      border: 1px dashed #694e6d88;
+      border-radius: 20px;
+      color: #654b6a;
+      cursor: pointer;
+      font: 11px var(--sans);
+    }
+    .upload-label:hover { background: #f5e9f2; }
+    .upload-label input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .gallery-tools { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .gallery-note { margin: 16px auto 0; font-size: 12px; }
+    .slideshow {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: none;
+      place-items: center;
+      padding: 24px;
+      background: #08050deF;
+      backdrop-filter: blur(14px);
+    }
+    .slideshow.is-active { display: grid; animation: fade-in .35s both; }
+    .slide-card { width: min(560px, 92vw); max-height: 90svh; padding: 16px 16px 20px; background: #fffaf3; color: #392843; text-align: center; }
+    .slide-card img { display: block; width: 100%; max-height: 72svh; object-fit: contain; background: #20172a; }
+    .slide-card figcaption { padding-top: 12px; font: italic 21px var(--serif); }
+    .slide-close { position: absolute; top: 22px; right: 24px; min-width: 44px; min-height: 44px; border: 1px solid #ffffff55; border-radius: 50%; background: #ffffff15; cursor: pointer; font-size: 23px; }
+    .slide-prev, .slide-next { position: absolute; top: 50%; min-width: 48px; min-height: 48px; border: 1px solid #ffffff55; border-radius: 50%; background: #ffffff15; cursor: pointer; font-size: 24px; transform: translateY(-50%); }
+    .slide-prev { left: max(20px, calc(50% - 360px)); }
+    .slide-next { right: max(20px, calc(50% - 360px)); }
+    .slide-count { color: #fff; font-size: 12px; letter-spacing: .14em; }
+
+    .promises-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 36px; text-align: left; }
+    .promise-card {
+      padding: 20px 22px;
+      border: 1px solid #e1c4f533;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ffffff0f, #ffffff05);
+      box-shadow: inset 0 1px #ffffff12;
+      color: #f6edf7;
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .promise-card:hover { transform: translateY(-4px); border-color: #f3d49a88; box-shadow: 0 14px 34px #09051155; }
+    .promise-card .star { color: var(--gold); margin-right: 10px; }
+    .promise-card:last-child { grid-column: 1 / -1; }
+
+    .question-card { max-width: 660px; margin: 32px auto 0; padding: clamp(26px, 5vw, 48px); }
+    .question-card h3 { margin: 0 0 25px; font-size: clamp(24px, 4vw, 34px); }
+    .answer-buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .answer { border-color: #e7c9ff66; }
+    .answer-message { min-height: 78px; margin: 24px auto 0; color: var(--gold); font: italic clamp(18px, 3vw, 23px)/1.6 var(--serif); }
+    .final { min-height: 90svh; }
+    .final h2 { color: var(--gold); text-shadow: 0 0 30px #f3d49a44; }
+    .toast { margin: 0 auto 22px; color: #e5d8ec; font-size: 11px; letter-spacing: .24em; }
+    .footer { position: relative; z-index: 1; padding: 30px 20px 38px; color: #b7a7c7; text-align: center; font-size: 12px; }
+    .footer span { color: var(--pink); }
+
+    .firework {
+      position: fixed;
+      z-index: 25;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      pointer-events: none;
+      box-shadow: 0 0 12px currentColor;
+    }
+    .spark {
+      position: fixed;
+      z-index: 19;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px 3px #f3d49a99;
+      pointer-events: none;
+      animation: spark-flight .9s ease-out forwards;
+    }
+    #cloudscape, #butterfly-layer, #balloon-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    #cloudscape { z-index: 0; }
+    #butterfly-layer { z-index: 2; }
+    #balloon-layer { z-index: 3; }
+    .sky-moon {
+      position: absolute;
+      top: 10%;
+      right: 12%;
+      width: clamp(52px, 8vw, 90px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 30%, #fff8df, #f3d9b7 48%, #bda5d2 100%);
+      box-shadow: 0 0 35px #e6d0ff66, 0 0 100px #d2b6f533;
+      opacity: .73;
+    }
+    .cloud {
+      position: absolute;
+      width: 210px;
+      height: 58px;
+      border-radius: 80px;
+      background: linear-gradient(180deg, #efd9ff30, #bba2dc15);
+      filter: blur(7px);
+      opacity: .45;
+      animation: cloud-drift var(--speed, 62s) linear infinite;
+    }
+    .cloud::before, .cloud::after {
+      content: "";
+      position: absolute;
+      bottom: 14px;
+      border-radius: 50%;
+      background: #d9c4ef22;
+    }
+    .cloud::before { left: 34px; width: 86px; height: 86px; }
+    .cloud::after { left: 94px; width: 66px; height: 66px; }
+    .cloud.one { top: 18%; left: -250px; --speed: 78s; }
+    .cloud.two { top: 48%; left: -260px; width: 280px; opacity: .27; --speed: 104s; animation-delay: -43s; }
+    .cloud.three { top: 76%; left: -240px; opacity: .22; --speed: 91s; animation-delay: -28s; }
+
+    .balloon {
+      position: absolute;
+      bottom: -115px;
+      left: var(--left);
+      width: 46px;
+      height: 59px;
+      padding: 0;
+      border: 1px solid #ffffff88;
+      border-radius: 50% 50% 48% 48%;
+      background: radial-gradient(ellipse at 30% 23%, #ffffffb0, transparent 22%), var(--balloon-color);
+      box-shadow: inset -7px -9px 14px #20112a55, 0 0 18px var(--balloon-glow);
+      cursor: pointer;
+      opacity: .88;
+      pointer-events: auto;
+      animation: balloon-rise var(--duration) linear var(--delay) both;
+      transform-origin: 50% 100%;
+    }
+    .balloon::before {
+      content: "";
+      position: absolute;
+      left: 19px;
+      bottom: -5px;
+      border-right: 4px solid transparent;
+      border-left: 4px solid transparent;
+      border-top: 7px solid var(--balloon-color);
+    }
+    .balloon-string {
+      position: absolute;
+      top: calc(100% + 1px);
+      left: 22px;
+      width: 1px;
+      height: 34px;
+      background: linear-gradient(#ffffff99, #ffffff08);
+    }
+    .balloon-heart {
+      position: absolute;
+      top: 18px;
+      left: 14px;
+      color: #fff3f8;
+      font-size: 15px;
+      filter: drop-shadow(0 0 5px #fff);
+    }
+    .balloon.golden {
+      --balloon-color: #e8bc69;
+      --balloon-glow: #ffe4a8cc;
+      width: 53px;
+      height: 68px;
+      box-shadow: inset -8px -10px 15px #70421f66, 0 0 32px #ffdc8caa;
+    }
+    .balloon.is-popping { animation: balloon-pop .3s ease-in forwards; }
+    .butterfly-traveler {
+      position: absolute;
+      left: -80px;
+      top: var(--height);
+      font-size: 22px;
+      opacity: .82;
+      filter: drop-shadow(0 0 10px currentColor);
+      animation: butterfly-cross var(--flight) ease-in-out forwards;
+    }
+    .butterfly-traveler.pink { color: #ffc0e4; }
+    .butterfly-traveler.blue { color: #b7dcff; }
+    .butterfly-traveler.violet { color: #d7b6ff; }
+    .magic-message {
+      position: fixed;
+      z-index: 12;
+      left: 50%;
+      bottom: 26px;
+      width: max-content;
+      max-width: min(90vw, 520px);
+      padding: 13px 20px;
+      border: 1px solid #f3d49a66;
+      border-radius: 999px;
+      background: #21152eeF;
+      box-shadow: 0 8px 40px #08051099, 0 0 24px #f3d49a22;
+      color: #fff5e4;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 14px);
+      transition: opacity .3s ease, transform .3s ease;
+    }
+    .magic-message.is-visible { opacity: 1; transform: translate(-50%, 0); }
+    .heart-rain-piece {
+      position: fixed;
+      z-index: 10;
+      top: -32px;
+      color: var(--heart-color, #f6b9d1);
+      font-size: var(--heart-size, 18px);
+      opacity: var(--heart-opacity, .76);
+      text-shadow: 0 0 12px currentColor;
+      pointer-events: none;
+      animation: heart-fall var(--heart-duration, 4s) ease-in forwards;
+    }
+    .confetti-piece {
+      position: fixed;
+      z-index: 11;
+      top: var(--confetti-top);
+      left: var(--confetti-left);
+      width: 7px;
+      height: 11px;
+      border-radius: 2px;
+      background: var(--confetti-color);
+      box-shadow: 0 0 8px #fff3;
+      pointer-events: none;
+      animation: confetti-fall 2.8s ease-out forwards;
+    }
+
+    .added-section { min-height: 82svh; }
+    .countdown-panel { max-width: 690px; margin: 35px auto 0; padding: clamp(22px, 5vw, 42px); }
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; }
+    .count-unit { padding: 15px 8px; border: 1px solid #f3d49a33; border-radius: 16px; background: #ffffff09; }
+    .count-number { display: block; color: var(--gold); font: clamp(27px, 6vw, 48px)/1 var(--serif); text-shadow: 0 0 24px #f3d49a55; }
+    .count-label { display: block; margin-top: 8px; color: #d6c9e2; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    .countdown-note { min-height: 28px; margin: 20px 0 0; font: italic 18px var(--serif); }
+
+    .garden-stage {
+      position: relative;
+      height: 250px;
+      max-width: 720px;
+      margin: 32px auto 18px;
+      overflow: hidden;
+      border-radius: 22px;
+      background: radial-gradient(ellipse at 50% 96%, #47604777, transparent 48%), linear-gradient(180deg, #17162e55, #32204455 70%, #1b1930aa);
+    }
+    .garden-stage::before, .garden-stage::after {
+      content: "";
+      position: absolute;
+      right: -5%;
+      bottom: -55px;
+      left: -5%;
+      height: 110px;
+      border-radius: 50% 50% 0 0;
+      background: linear-gradient(180deg, #445545aa, #17261f);
+    }
+    .garden-stage::after { right: 42%; bottom: -72px; left: -15%; height: 130px; background: linear-gradient(180deg, #5c5a6caa, #202530); }
+    .garden-moon {
+      position: absolute;
+      top: 20px;
+      right: 17%;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #fff0c9;
+      box-shadow: 0 0 18px #fff2caaa, 0 0 65px #e9c9ff77;
+    }
+    .garden-flower {
+      position: absolute;
+      z-index: 2;
+      bottom: 25px;
+      left: var(--flower-left);
+      width: 4px;
+      height: var(--stem-height);
+      border-radius: 5px;
+      background: linear-gradient(#8eb47f, #395c4b);
+      transform-origin: bottom;
+      animation: garden-sway var(--sway, 3s) ease-in-out infinite alternate;
+    }
+    .garden-flower::before {
+      content: "";
+      position: absolute;
+      top: -14px;
+      left: -9px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffeab3 0 10%, #f9b9e8 14% 25%, transparent 28%),
+        radial-gradient(circle at 50% 5%, #eeb1ff 0 30%, transparent 34%),
+        radial-gradient(circle at 95% 50%, #eea8df 0 30%, transparent 34%),
+        radial-gradient(circle at 50% 95%, #d89cff 0 30%, transparent 34%),
+        radial-gradient(circle at 5% 50%, #f2b8ea 0 30%, transparent 34%);
+      filter: drop-shadow(0 0 8px #f7a9ffbb);
+    }
+    .garden-flower::after {
+      content: "";
+      position: absolute;
+      top: 30%;
+      left: 4px;
+      width: 12px;
+      height: 6px;
+      border-radius: 100% 0;
+      background: #80ae7b;
+      transform: rotate(-35deg);
+    }
+    .firefly {
+      position: absolute;
+      z-index: 3;
+      left: var(--fly-left);
+      top: var(--fly-top);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #fff1a7;
+      box-shadow: 0 0 9px 3px #fff1a777;
+      animation: firefly-drift var(--fly-speed, 4s) ease-in-out infinite alternate;
+    }
+    .garden-petal {
+      position: absolute;
+      z-index: 3;
+      top: -10px;
+      left: var(--petal-left);
+      width: 9px;
+      height: 12px;
+      border-radius: 90% 10% 80% 10%;
+      background: linear-gradient(135deg, #ffc4e5, #c99be8);
+      opacity: .75;
+      animation: petal-drift var(--petal-speed, 7s) linear infinite;
+    }
+    .garden-copy { max-width: 680px; margin: 0 auto; font: italic clamp(20px, 3vw, 28px)/1.5 var(--serif); color: #f9e6f4; }
+
+    .cake-stage { margin: 40px auto 20px; }
+    .cake-button {
+      position: relative;
+      display: block;
+      width: min(290px, 78vw);
+      height: 270px;
+      margin: 0 auto;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      perspective: 700px;
+      filter: drop-shadow(0 25px 24px #07040b88);
+    }
+    .cake-plate {
+      position: absolute;
+      bottom: 19px;
+      left: 3%;
+      width: 94%;
+      height: 27px;
+      border: 1px solid #fff4;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #fff4df, #9f819e);
+      box-shadow: 0 0 22px #efc5ff55;
+    }
+    .cake-tier {
+      position: absolute;
+      left: 50%;
+      border: 2px solid #fff7;
+      border-radius: 12px 12px 25px 25px;
+      background: linear-gradient(100deg, #d79bb8, #fff0d4 48%, #cc8eae);
+      box-shadow: inset 0 -12px 0 #9e638888;
+      transform: translateX(-50%) rotateX(5deg);
+    }
+    .cake-tier.bottom { bottom: 41px; width: 82%; height: 82px; }
+    .cake-tier.top { bottom: 116px; width: 58%; height: 67px; background: linear-gradient(100deg, #bfa0dc, #ffe7f1 48%, #b78ed3); box-shadow: inset 0 -10px 0 #85659c88; }
+    .cake-icing {
+      position: absolute;
+      z-index: 2;
+      top: -2px;
+      left: -2px;
+      width: calc(100% + 4px);
+      height: 19px;
+      border-radius: 50%;
+      background: #fff2dc;
+      box-shadow: 0 0 15px #ffefceaa;
+    }
+    .cake-icing::after {
+      content: "●　●　●　●　●";
+      position: absolute;
+      top: 8px;
+      left: 0;
+      width: 100%;
+      color: #fff0d8;
+      font-size: 12px;
+      letter-spacing: 8px;
+      text-align: center;
+    }
+    .candle {
+      position: absolute;
+      bottom: 176px;
+      left: 50%;
+      width: 8px;
+      height: 48px;
+      border-radius: 3px;
+      background: repeating-linear-gradient(135deg, #fff3d4 0 5px, #d78eb8 5px 9px);
+      box-shadow: 0 0 12px #fff8;
+      transform: translateX(-50%);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .candle.candle-left { left: 38%; bottom: 173px; height: 39px; }
+    .candle.candle-right { left: 62%; bottom: 173px; height: 39px; }
+    .flame {
+      position: absolute;
+      top: -17px;
+      left: 1px;
+      width: 7px;
+      height: 14px;
+      border-radius: 50% 50% 45% 45%;
+      background: #fff4ab;
+      box-shadow: 0 0 10px 4px #ffca65aa;
+      animation: flame-flicker .55s ease-in-out infinite alternate;
+    }
+    .cake-button.blown .candle { opacity: 0; transform: translate(-50%, -22px) scale(.5); }
+    .cake-wish { min-height: 38px; margin: 20px auto 0; color: var(--gold); font: italic clamp(18px, 2.5vw, 23px) var(--serif); }
+
+    .wish-sky {
+      position: relative;
+      max-width: 760px;
+      min-height: 330px;
+      margin: 36px auto 0;
+      overflow: hidden;
+      border: 1px solid #d5b9ef33;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 14% 25%, #fff 0 1px, transparent 2px),
+        radial-gradient(circle at 82% 61%, #f3d49a 0 1px, transparent 2px),
+        radial-gradient(circle at 58% 17%, #fff 0 1px, transparent 2px),
+        radial-gradient(ellipse at 50% 110%, #4d3262, #181128 72%);
+      background-size: 130px 120px, 190px 160px, 160px 140px, auto;
+      box-shadow: inset 0 0 50px #09051166;
+    }
+    .shooting-star {
+      position: absolute;
+      z-index: 2;
+      top: 24%;
+      left: -50px;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #fff2c5;
+      cursor: pointer;
+      font-size: 36px;
+      filter: drop-shadow(0 0 12px #ffe2a2);
+      animation: shooting-travel 8s linear infinite;
+    }
+    .shooting-star::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 21px;
+      right: 28px;
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #eacfff99, #fff5d5);
+      transform: rotate(-23deg);
+      transform-origin: right center;
+    }
+    .wish-card { min-height: 116px; display: grid; place-items: center; margin: 108px auto 25px; padding: 20px; width: min(510px, calc(100% - 40px)); color: #fff2dc; font: italic clamp(18px, 2.7vw, 24px)/1.6 var(--serif); }
+    .wish-stars { position: absolute; inset: 0; pointer-events: none; opacity: .7; background: radial-gradient(circle at 20% 67%, #fff 0 1px, transparent 2px), radial-gradient(circle at 74% 28%, #fff 0 1px, transparent 2px), radial-gradient(circle at 88% 82%, #ffe6a9 0 1px, transparent 2px); }
+
+    @keyframes cloud-drift { from { transform: translateX(-20px); } to { transform: translateX(calc(100vw + 300px)); } }
+    @keyframes balloon-rise {
+      0% { transform: translate3d(0, 0, 0) rotate(-5deg); }
+      23% { transform: translate3d(var(--drift), -25vh, 0) rotate(5deg); }
+      51% { transform: translate3d(calc(var(--drift) * -1), -57vh, 0) rotate(-4deg); }
+      77% { transform: translate3d(var(--drift), -88vh, 0) rotate(5deg); }
+      100% { transform: translate3d(calc(var(--drift) * -.5), -125vh, 0) rotate(-3deg); }
+    }
+    @keyframes balloon-pop { to { opacity: 0; transform: scale(1.7); filter: blur(5px); } }
+    @keyframes butterfly-cross { 0% { transform: translate(0, 0) rotate(-10deg); } 25% { transform: translate(25vw, -26px) rotate(12deg); } 65% { transform: translate(68vw, 15px) rotate(-8deg); } 100% { transform: translate(calc(100vw + 100px), -20px) rotate(11deg); opacity: 0; } }
+    @keyframes heart-fall { to { transform: translate3d(var(--heart-drift, 15px), 105vh, 0) rotate(35deg); opacity: 0; } }
+    @keyframes garden-sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+    @keyframes firefly-drift { to { transform: translate(28px, -20px); opacity: .25; } }
+    @keyframes petal-drift { to { transform: translate(90px, 280px) rotate(320deg); opacity: 0; } }
+    @keyframes flame-flicker { to { transform: rotate(7deg) scale(.86); opacity: .8; } }
+    @keyframes shooting-travel {
+      0% { left: -50px; top: 24%; }
+      45% { top: 18%; }
+      100% { left: calc(100% + 50px); top: 42%; }
+    }
+    @keyframes confetti-fall {
+      to { transform: translate(var(--confetti-dx), 105vh) rotate(760deg); opacity: 0; }
+    }
+
+    @keyframes twinkle { from { opacity: .45; transform: scale(.85); } to { opacity: 1; transform: scale(1.15); } }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+    @keyframes aurora { to { transform: translate(10vw, 8vh) scale(1.25); opacity: .23; } }
+    @keyframes moon-breathe { 50% { box-shadow: 0 0 52px #e7c9ffcc, 0 0 135px #dab4ff77, inset -12px -8px 25px #8e6e9a55; } }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes spark-flight { to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.1); } }
+    @keyframes float { 50% { transform: translateY(-14px) rotate(4deg); } }
+
+    @media (max-width: 760px) {
+      section { min-height: 85svh; padding: 82px 20px; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 570px; margin-inline: auto; margin-block: 34px 22px; }
+      .polaroid { padding: 9px 9px 13px; }
+      .polaroid figcaption { font-size: 15px; }
+    }
+    @media (max-width: 500px) {
+      .intro .orbit-star.one { left: 7%; top: 9%; }
+      .intro .orbit-star.two { right: 7%; top: 14%; }
+      .intro .orbit-star.three { left: 8%; bottom: 12%; }
+      .intro .orbit-star.four { right: 8%; bottom: 17%; }
+      .hero-deco { letter-spacing: 9px; }
+      .promises-grid { grid-template-columns: 1fr; }
+      .promise-card:last-child { grid-column: auto; }
+      .promise-card { padding: 17px; }
+      .slide-prev { left: 8px; }
+      .slide-next { right: 8px; }
+      .slide-card { width: min(440px, 82vw); }
+      .countdown { gap: 6px; }
+      .count-unit { padding: 12px 4px; }
+      .count-label { font-size: 8px; letter-spacing: .1em; }
+      .garden-stage { height: 210px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .balloon.is-static { bottom: var(--static-bottom); animation: none; }
+      .balloon.is-static.is-popping { animation: balloon-pop .3s ease-in forwards !important; }
+      .shooting-star { left: calc(50% - 24px); animation: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: grid;
+      place-items: center;
+      background: #10091e;
+      transition: opacity .65s ease, visibility .65s ease;
+    }
+    .preloader.is-hidden { opacity: 0; visibility: hidden; }
+    .loader-orbit { position: relative; width: 52px; height: 52px; border: 1px solid #f3d49a66; border-top-color: var(--gold); border-radius: 50%; animation: loader-spin 1.1s linear infinite; }
+    .loader-orbit::after { content: "✦"; position: absolute; margin: 15px 0 0 17px; color: var(--gold); }
+    .page-progress { position: fixed; z-index: 70; inset: 0 0 auto; height: 3px; background: #ffffff10; }
+    .page-progress span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #d6a8ff, #f3d49a, #ffadd1); box-shadow: 0 0 12px #f4cfff; }
+    .chapter-menu { position: fixed; z-index: 18; top: 18px; right: 18px; }
+    .chapter-menu summary {
+      list-style: none;
+      padding: 10px 15px;
+      border: 1px solid #ffffff33;
+      border-radius: 30px;
+      background: #1b1229dd;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 7px 25px #06030a55;
+      cursor: pointer;
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+    .chapter-menu summary::-webkit-details-marker { display: none; }
+    .chapter-panel {
+      position: absolute;
+      top: 52px;
+      right: 0;
+      width: min(340px, calc(100vw - 28px));
+      max-height: min(72vh, 640px);
+      overflow: auto;
+      padding: 16px;
+      border: 1px solid #ffffff2a;
+      border-radius: 20px;
+      background: #171021f5;
+      box-shadow: 0 20px 60px #06030acc;
+      backdrop-filter: blur(18px);
+    }
+    .chapter-panel h2 { margin: 13px 0 8px; color: var(--gold); font: 11px var(--sans); letter-spacing: .18em; text-transform: uppercase; }
+    .chapter-links { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .chapter-links a { padding: 6px 8px; border-radius: 8px; color: #e8dff2; font-size: 11px; line-height: 1.4; text-decoration: none; }
+    .chapter-links a:hover, .chapter-links a:focus-visible { background: #ffffff16; color: #fff; }
+    .motion-toggle { width: 100%; margin-top: 12px; padding: 9px 10px; border: 1px solid #d5b9ef55; border-radius: 12px; background: #ffffff0b; cursor: pointer; font-size: 12px; }
+    .music-player {
+      position: fixed;
+      z-index: 16;
+      right: 18px;
+      bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border: 1px solid #e6c8ff55;
+      border-radius: 28px;
+      background: #1b1229eF;
+      box-shadow: 0 8px 30px #05030a88, 0 0 24px #d5b9ef22;
+      backdrop-filter: blur(12px);
+    }
+    .music-player button { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid #ffffff2e; border-radius: 50%; background: #ffffff0b; cursor: pointer; }
+    .music-player button:hover { background: #ffffff20; }
+    .music-player .music-status { max-width: 100px; overflow: hidden; color: #e7d8f1; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+    .equalizer { display: flex; height: 17px; align-items: center; gap: 2px; }
+    .equalizer i { width: 2px; height: 4px; border-radius: 2px; background: var(--gold); }
+    .music-player.is-playing .equalizer i { animation: equalize .65s ease-in-out infinite alternate; }
+    .music-player.is-playing .equalizer i:nth-child(2) { animation-delay: -.3s; }
+    .music-player.is-playing .equalizer i:nth-child(3) { animation-delay: -.5s; }
+    .music-player.is-playing .equalizer i:nth-child(4) { animation-delay: -.15s; }
+    .back-to-top {
+      position: fixed;
+      z-index: 15;
+      bottom: 22px;
+      left: 18px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid #e6c8ff55;
+      border-radius: 50%;
+      background: #1b1229eF;
+      box-shadow: 0 8px 30px #05030a66;
+      cursor: pointer;
+    }
+    .back-to-top[hidden] { display: none; }
+    .section-reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+    .section-reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .world-section { min-height: 85svh; }
+    .paired-worlds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 35px; text-align: left; }
+    .world-card {
+      min-width: 0;
+      padding: clamp(20px, 3.5vw, 32px);
+      border: 1px solid #e1c4f533;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #ffffff12, #ffffff06);
+      box-shadow: 0 20px 60px #07040d44, inset 0 1px #ffffff18;
+      backdrop-filter: blur(12px);
+    }
+    .world-card h3 { margin: 0 0 10px; font-size: clamp(24px, 3.3vw, 34px); }
+    .world-card > p { margin: 8px 0 18px; font-size: 14px; }
+    .world-label { margin-bottom: 7px; color: var(--lavender); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+    .world-output { min-height: 54px; margin: 16px 0 0; color: #fff0d4; font: italic 17px/1.6 var(--serif); }
+    .world-button, .world-chip {
+      min-height: 42px;
+      padding: 9px 14px;
+      border: 1px solid #e6c8ff55;
+      border-radius: 22px;
+      background: #ffffff0b;
+      cursor: pointer;
+      transition: transform .22s ease, background .22s ease, border-color .22s ease;
+    }
+    .world-button:hover, .world-chip:hover { transform: translateY(-2px); background: #ffffff18; border-color: #f3d49a99; }
+    .world-button:disabled, .world-chip[aria-pressed="true"] { border-color: #f3d49a99; background: #f3d49a20; }
+    .world-actions, .world-chips { display: flex; flex-wrap: wrap; gap: 9px; }
+    .world-chip { font-size: 12px; }
+    .magic-mirror {
+      position: relative;
+      display: grid;
+      width: 170px;
+      height: 218px;
+      margin: 4px auto 16px;
+      place-items: center;
+      border: 8px ridge #d9b8e4;
+      border-radius: 50% 50% 42% 42%;
+      background: radial-gradient(ellipse at 38% 30%, #fff8 0 2%, #dabaff66 26%, #513970 76%);
+      box-shadow: 0 0 0 5px #3a2846, 0 0 34px #e6c8ff88, inset 0 0 30px #fff5;
+      color: #fff;
+      cursor: pointer;
+      font: italic 17px var(--serif);
+      text-shadow: 0 2px 10px #241338;
+    }
+    .magic-mirror::before { content: "✧"; position: absolute; top: 24px; right: 27px; color: #fff5d5; font-size: 23px; animation: twinkle 1.8s infinite alternate; }
+    .book-shelf { display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; gap: 6px; min-height: 100px; padding: 12px 8px 0; border-bottom: 7px solid #9a6b75; }
+    .little-book { min-height: 76px; padding: 8px 4px; border: 1px solid #fff4; border-radius: 5px 5px 1px 1px; background: var(--book-color); box-shadow: inset 4px 0 #0002, 0 0 14px #caa3ef22; cursor: pointer; font: 12px/1.2 var(--serif); writing-mode: vertical-rl; }
+    .message-machine { position: relative; margin: 12px auto; width: min(230px, 100%); padding: 17px; border: 2px solid #f0c99577; border-radius: 20px; background: linear-gradient(145deg, #392650, #181526); box-shadow: inset 0 0 25px #e2b4ff22, 0 0 30px #d6b3f533; text-align: center; }
+    .machine-window { display: grid; min-height: 84px; place-items: center; padding: 10px; border: 1px solid #fff4; border-radius: 12px; background: #0e0a1a; color: var(--gold); font: italic 15px var(--serif); }
+    .planet-field { position: relative; display: flex; min-height: 190px; align-items: center; justify-content: center; gap: 9px; flex-wrap: wrap; padding: 18px 4px; }
+    .dream-planet { display: grid; width: var(--planet-size, 64px); aspect-ratio: 1; place-items: center; border: 1px solid #fff6; border-radius: 50%; background: radial-gradient(circle at 30% 28%, #fff9, transparent 22%), var(--planet); box-shadow: inset -10px -8px 18px #09051166, 0 0 24px var(--planet); cursor: pointer; color: #fff; font-size: 22px; transition: transform .3s ease; }
+    .dream-planet:hover { transform: scale(1.13) rotate(8deg); }
+    .rain-world {
+      position: relative;
+      min-height: 180px;
+      overflow: hidden;
+      border: 1px solid #bca9ff55;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #312050, #452e70 48%, #161a3d);
+      box-shadow: inset 0 -25px 35px #0f173caa;
+    }
+    .rain-world::before { content: ""; position: absolute; top: 0; left: 50%; width: 170px; height: 120px; border: 14px solid transparent; border-top-color: #ff9fca66; border-radius: 50%; filter: drop-shadow(0 0 10px #c5b2ff); transform: translateX(-50%) rotate(180deg); }
+    .rain-wave { position: absolute; right: -15%; bottom: -34px; left: -15%; height: 85px; border: 2px solid #c6d9ff55; border-radius: 50%; background: #93c9ff17; animation: wave-shimmer 5s ease-in-out infinite alternate; }
+    .rain-wave:nth-child(2) { bottom: -49px; opacity: .7; animation-delay: -2s; }
+    .rain-bubble { position: absolute; bottom: -25px; left: var(--bubble-x); width: var(--bubble-size); height: var(--bubble-size); border: 1px solid #fff9; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #fff8, #bbaeff22 45%, transparent 70%); box-shadow: 0 0 12px #cbbeff77; animation: bubble-rise 4s ease-out forwards; pointer-events: none; }
+    .capsule { display: grid; width: 120px; height: 74px; margin: 16px auto; place-items: center; border: 2px solid #f3d49a99; border-radius: 50%; background: linear-gradient(145deg, #ffe9b955, #b895d355); box-shadow: 0 0 22px #f3d49a44; cursor: pointer; font-size: 30px; transition: transform .3s ease; }
+    .capsule:hover { transform: rotate(-8deg) scale(1.05); }
+    .mood-garden {
+      display: grid;
+      min-height: 158px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid #ffffff33;
+      border-radius: 18px;
+      background: radial-gradient(ellipse at 50% 105%, #608269, transparent 55%), linear-gradient(180deg, #34264d, #80709c);
+      transition: background .6s ease;
+      font-size: 36px;
+    }
+    .mood-garden[data-mood="Sad"] { background: radial-gradient(ellipse at 50% 105%, #67869c, transparent 55%), linear-gradient(180deg, #27324a, #7a8aa8); }
+    .mood-garden[data-mood="Tired"] { background: radial-gradient(ellipse at 50% 105%, #536e65, transparent 55%), linear-gradient(180deg, #201d38, #6f6683); }
+    .mood-garden[data-mood="Excited"] { background: radial-gradient(ellipse at 50% 105%, #f5aa77, transparent 55%), linear-gradient(180deg, #713e7b, #d88cb4); }
+    .mood-garden[data-mood="Dreamy"] { background: radial-gradient(ellipse at 50% 105%, #9988bd, transparent 55%), linear-gradient(180deg, #20234c, #9b79bb); }
+    .constellation {
+      position: relative;
+      width: min(300px, 100%);
+      height: 220px;
+      margin: 0 auto;
+      background: radial-gradient(ellipse at 50% 50%, #8875bd20, transparent 65%);
+    }
+    .constellation svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .constellation path { fill: none; stroke: #f3d49a; stroke-width: 2; stroke-dasharray: 500; stroke-dashoffset: 500; filter: drop-shadow(0 0 8px #f3d49a); transition: stroke-dashoffset 1.2s ease; }
+    .constellation.is-complete path { stroke-dashoffset: 0; }
+    .constellation-star { position: absolute; z-index: 1; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #b7a3de; cursor: pointer; filter: drop-shadow(0 0 5px #d6baff); }
+    .constellation-star.is-lit { color: #fff0a8; filter: drop-shadow(0 0 12px #ffe9a8); }
+    .cinema-screen { display: grid; min-height: 190px; place-items: center; border: 7px solid #d8c6a066; border-radius: 22px; background: radial-gradient(ellipse at 50% 90%, #f3d49a33, transparent 40%), linear-gradient(140deg, #17132d, #393054); box-shadow: 0 0 0 5px #2c2038, 0 0 30px #c9a6ff33; text-align: center; }
+    .cinema-art { font-size: 50px; filter: drop-shadow(0 0 20px #f3d49a66); }
+    .cinema-caption { max-width: 300px; margin: 4px auto 12px; color: #fff0d4; font: italic 17px var(--serif); }
+    .staircase { display: grid; gap: 7px; width: min(350px, 100%); margin: 20px auto 0; }
+    .stair-step { display: flex; min-height: 44px; align-items: center; justify-content: space-between; padding: 7px 13px; border: 1px solid #e6c8ff44; border-radius: 10px; background: linear-gradient(90deg, #ffffff0d, #d7c3f522); cursor: pointer; transition: transform .3s ease, background .3s ease; }
+    .stair-step:nth-child(2) { margin-left: 8%; }
+    .stair-step:nth-child(3) { margin-left: 16%; }
+    .stair-step:nth-child(4) { margin-left: 24%; }
+    .stair-step:nth-child(5) { margin-left: 32%; }
+    .stair-step:hover { transform: translateY(-3px); background: #f3d49a22; }
+    .radio-dial { display: grid; width: 145px; height: 145px; margin: 12px auto; place-items: center; border: 2px solid #f3d49a77; border-radius: 50%; background: radial-gradient(circle, #f3d49a22 0 12%, #302141 13% 64%, #1a1424 65%); box-shadow: 0 0 28px #d7c3f544; font-size: 35px; }
+    .crystal-ball { display: grid; width: 154px; height: 154px; margin: 12px auto; place-items: center; border: 1px solid #ffffff77; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #fff9 0 2%, #e1c6ff77 12%, #9876c544 48%, #49345f 78%); box-shadow: 0 0 35px #d0adff88, inset -12px -10px 24px #130d2b88; cursor: pointer; font-size: 34px; animation: crystal-pulse 4s ease-in-out infinite; }
+    .award-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .award { padding: 12px 8px; border: 1px solid #f3d49a44; border-radius: 14px; background: linear-gradient(145deg, #f3d49a20, #ffffff08); color: #fff0d4; cursor: pointer; text-align: center; font: 15px var(--serif); }
+    .award span { display: block; margin-bottom: 5px; font-size: 23px; }
+    .chapter-lines { display: grid; gap: 10px; }
+    .chapter-line { min-height: 30px; color: #fff0d4; font: italic clamp(17px, 2.4vw, 21px) var(--serif); opacity: 0; transform: translateY(10px); transition: opacity .6s ease, transform .6s ease; }
+    .chapter-line.is-revealed { opacity: 1; transform: translateY(0); }
+    .paper-universe { position: relative; min-height: 190px; overflow: hidden; border-radius: 18px; background: linear-gradient(135deg, #f5ddeb, #d6c3ef 48%, #b4cde8); }
+    .paper-bird { position: absolute; top: var(--bird-y); left: var(--bird-x); border: 0; background: transparent; color: #553b70; cursor: pointer; font-size: 38px; transform: rotate(var(--bird-tilt)); transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+    .paper-bird.is-open { transform: rotate(0) scale(1.45); }
+    .paper-universe:not(.is-unfolded) .paper-bird { opacity: .35; transform: scale(.2) rotate(45deg); }
+    .paper-universe.is-unfolded .paper-bird { opacity: 1; transform: rotate(0) scale(1); }
+    .paper-universe.is-unfolded .paper-bird.is-open { transform: rotate(0) scale(1.45); }
+    .paper-flower { position: absolute; right: 15%; bottom: 17%; color: #bc629a; font-size: 47px; transform: rotate(-18deg); transition: transform .7s ease; }
+    .paper-universe.is-unfolded .paper-flower { transform: rotate(0) scale(1.25); }
+    .aurora-sky { position: relative; min-height: 190px; overflow: hidden; border-radius: 18px; background: linear-gradient(#091426, #171b35 70%, #25203b); }
+    .aurora-ribbon { position: absolute; inset: -35% -15% 28%; border-radius: 50%; filter: blur(16px); opacity: .6; transform: rotate(-9deg); background: linear-gradient(100deg, transparent 16%, #62e2c866 30%, #ae79ff99 48%, #f184d477 68%, transparent 85%); animation: aurora-wave 7s ease-in-out infinite alternate; }
+    .aurora-ribbon:nth-child(2) { inset: -22% -15% 42%; opacity: .45; transform: rotate(11deg); animation-delay: -3s; }
+    .aurora-stars { position: absolute; inset: 0; color: #fff6d8; letter-spacing: 18px; text-align: center; padding-top: 25px; }
+    .glass-window { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 8px; border: 6px solid #dec8a966; border-radius: 18px; background: #281d38; }
+    .glass-pane { min-height: 70px; border: 1px solid #fff8; border-radius: 12px 3px 12px 3px; background: var(--pane-color); box-shadow: inset 0 0 14px #fff5, 0 0 16px var(--pane-color); cursor: pointer; color: #fff; font-size: 22px; transition: filter .3s ease, transform .3s ease; }
+    .glass-pane:hover { filter: brightness(1.3); transform: scale(1.04); }
+    .elevator { width: min(230px, 90%); min-height: 170px; margin: 0 auto; border: 5px solid #cdb5df; border-radius: 18px; background: linear-gradient(90deg, #554169 0 50%, #372548 50%); box-shadow: 0 0 25px #d6baff55; }
+    .elevator-doors { display: grid; height: 125px; grid-template-columns: 1fr 1fr; overflow: hidden; }
+    .elevator-door { background: linear-gradient(110deg, #cfaddd, #635075); transition: transform .8s ease; }
+    .elevator-door:last-child { background: linear-gradient(250deg, #cfaddd, #635075); }
+    .elevator.is-open .elevator-door:first-child { transform: translateX(-90%); }
+    .elevator.is-open .elevator-door:last-child { transform: translateX(90%); }
+    .elevator-display { padding: 4px; color: var(--gold); text-align: center; font-size: 13px; }
+    .season-scene { min-height: 150px; display: grid; place-items: center; border: 1px solid #ffffff33; border-radius: 18px; background: linear-gradient(#8f7cab, #d7a4c1 58%, #52644b 59%); transition: filter .4s ease, background .4s ease; font-size: 40px; }
+    .season-scene[data-season="Summer"] { background: linear-gradient(#74b3d4, #ffcf83 58%, #5f8954 59%); }
+    .season-scene[data-season="Autumn"] { background: linear-gradient(#60506f, #df9a70 58%, #704943 59%); }
+    .season-scene[data-season="Winter"] { background: linear-gradient(#263b60, #c0d0e5 58%, #e5e5ee 59%); }
+    .island-map { position: relative; min-height: 200px; border-radius: 18px; background: radial-gradient(ellipse at 50% 85%, #7191b366, transparent 50%), linear-gradient(#28214b, #614676); overflow: hidden; }
+    .dream-island { position: absolute; left: var(--island-x); top: var(--island-y); padding: 12px 15px; border: 1px solid #fff8; border-radius: 50%; background: linear-gradient(145deg, #f1c7d888, #9680c999); box-shadow: 0 10px 15px #0e102b88, 0 0 20px #e6ccff55; cursor: pointer; animation: island-float 4s ease-in-out infinite alternate; }
+    .dream-island:nth-child(even) { animation-delay: -2s; }
+    .color-portal { display: grid; width: 172px; aspect-ratio: 1; margin: 12px auto; place-items: center; border: 8px solid #e0c3ff; border-radius: 50%; background: radial-gradient(circle, #171020 40%, var(--portal-color, #9c76d5) 45%, #e6c9ff 72%, transparent 74%); box-shadow: 0 0 35px var(--portal-color, #9c76d5), inset 0 0 30px #fff7; cursor: pointer; font-size: 31px; transition: filter .5s ease, transform .5s ease; }
+    .color-portal:hover { transform: scale(1.04); }
+    .shadow-stage { position: relative; display: grid; min-height: 180px; place-items: center; overflow: hidden; border-radius: 18px; background: linear-gradient(#171328, #28213d); }
+    .shadow-moon { position: absolute; top: 20px; right: 22px; width: 45px; height: 45px; border-radius: 50%; background: #f6e5c4; box-shadow: 0 0 22px #f6e5c488; }
+    .shadow-figures { position: absolute; bottom: 0; left: 50%; width: 180px; height: 120px; transform: translateX(-50%); color: #080710; font-size: 85px; text-shadow: 0 -18px 30px #f4c9ff; transition: transform .5s ease; }
+    .shadow-stage[data-scene="1"] .shadow-figures { transform: translateX(-50%) translateX(-24px); }
+    .shadow-stage[data-scene="2"] .shadow-figures { transform: translateX(-50%) translateX(24px); }
+    .weather-scene { display: grid; min-height: 150px; place-items: center; border: 1px solid #ffffff33; border-radius: 18px; background: linear-gradient(#232341, #5e6f94); transition: background .5s ease; font-size: 50px; }
+    .weather-scene[data-weather="Sunny"] { background: linear-gradient(#7475b6, #f0bd83); }
+    .weather-scene[data-weather="Rainy"] { background: linear-gradient(#2c405b, #778ba5); }
+    .weather-scene[data-weather="Starry"] { background: linear-gradient(#090f2b, #462d66); }
+    .weather-scene[data-weather="Breezy"] { background: linear-gradient(#546c88, #a4b8cb); }
+    .light-puzzle { display: grid; width: min(240px, 100%); aspect-ratio: 1; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px auto; padding: 12px; border: 1px solid #e6c8ff55; border-radius: 18px; background: #110d21; }
+    .puzzle-tile { border: 1px solid #a48ac566; border-radius: 10px; background: linear-gradient(145deg, #41305b, #211833); color: #d7c3f5; cursor: pointer; font-size: 22px; transition: background .35s ease, box-shadow .35s ease, transform .35s ease; }
+    .puzzle-tile.is-lit { background: radial-gradient(circle, #fff4c4, #c594e5 44%, #573a72); box-shadow: 0 0 18px #e7ceff; color: #fff; transform: rotate(4deg); }
+    .puzzle-art { min-height: 28px; color: var(--pink); font: italic 18px var(--serif); text-align: center; }
+    .easter-star { display: inline-grid; width: 26px; height: 26px; place-items: center; border: 0; background: transparent; color: #f3d49a; cursor: pointer; filter: drop-shadow(0 0 6px #f3d49a); animation: twinkle 2s infinite alternate; }
+
+    @keyframes loader-spin { to { transform: rotate(360deg); } }
+    @keyframes equalize { to { height: 15px; } }
+    @keyframes wave-shimmer { to { transform: translateX(6%) scaleY(.85); opacity: .6; } }
+    @keyframes bubble-rise { to { transform: translateY(-230px) translateX(25px); opacity: 0; } }
+    @keyframes crystal-pulse { 50% { box-shadow: 0 0 46px #d0adffcc, inset -12px -10px 24px #130d2b88; } }
+    @keyframes aurora-wave { to { transform: rotate(9deg) translateY(24px) scale(1.1); opacity: .8; } }
+    @keyframes island-float { to { transform: translateY(-9px) rotate(2deg); } }
+
+    @media (max-width: 760px) {
+      .paired-worlds { grid-template-columns: 1fr; max-width: 600px; margin-inline: auto; }
+      .chapter-menu { top: 12px; right: 12px; }
+      .music-player { right: 12px; bottom: 12px; }
+      .back-to-top { bottom: 17px; left: 12px; }
+      .world-section { padding-top: 95px; }
+    }
+    @media (max-width: 420px) {
+      .music-player .music-status { max-width: 62px; }
+      .chapter-panel { width: min(320px, calc(100vw - 24px)); }
+      .chapter-links { grid-template-columns: 1fr; }
+      .stair-step:nth-child(2) { margin-left: 5%; }
+      .stair-step:nth-child(3) { margin-left: 10%; }
+      .stair-step:nth-child(4) { margin-left: 15%; }
+      .stair-step:nth-child(5) { margin-left: 20%; }
+    }
+    html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
+      scroll-behavior: auto !important;
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+    html.reduce-motion .balloon.is-static { bottom: var(--static-bottom); animation: none; }
+    html.reduce-motion .balloon.is-static.is-popping { animation: balloon-pop .3s ease-in forwards !important; }
+  </style>
+</head>
+<body class="intro-open">
+  <div class="preloader" id="preloader" role="status" aria-label="Loading the surprise">
+    <span class="loader-orbit" aria-hidden="true"></span>
+  </div>
+  <div class="page-progress" id="page-progress" role="progressbar" aria-label="Surprise explored" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+  <details class="chapter-menu" id="chapter-menu">
+    <summary>Explore the little worlds ✦</summary>
+    <nav class="chapter-panel" aria-label="Surprise sections">
+      <h2>Our first chapters</h2>
+      <div class="chapter-links">
+        <a href="#home">New Year welcome</a>
+        <a href="#letter">A letter for you</a>
+        <a href="#memories">Our memories</a>
+        <a href="#promises">Promises</a>
+        <a href="#question">One small question</a>
+        <a href="#final">A toast for you</a>
+        <a href="#countdown">New Year countdown</a>
+        <a href="#garden">Butterfly garden</a>
+        <a href="#wish">Make a wish</a>
+        <a href="#cake">Celebration cake</a>
+      </div>
+      <h2>Wonder worlds</h2>
+      <div class="chapter-links">
+        <a href="#mirror-library">Magic mirror &amp; library</a>
+        <a href="#message-planets">Messages &amp; planets</a>
+        <a href="#rain-capsule">Rain world &amp; time capsule</a>
+        <a href="#mood-constellation">Mood garden &amp; stars</a>
+        <a href="#cinema-staircase">Cinema &amp; staircase</a>
+        <a href="#radio-crystal">Secret radio &amp; crystal ball</a>
+        <a href="#origami-aurora">Paper universe &amp; aurora</a>
+        <a href="#glass-elevator">Stained glass &amp; elevator</a>
+        <a href="#seasons-islands">Seasons &amp; floating islands</a>
+        <a href="#portal-theatre">Colour portal &amp; shadow theatre</a>
+        <a href="#weather-puzzle">Weather &amp; puzzle of light</a>
+        <a href="#awards-chapter">Awards &amp; final chapter</a>
+      </div>
+      <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">Reduce motion: Off</button>
+    </nav>
+  </details>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
+  <audio id="bg-music" src="./song.mp3" preload="auto" loop aria-label="Background music"></audio>
+  <div class="music-player" id="music-player" aria-label="Background music controls">
+    <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="music-status" id="music-status" role="status" aria-live="polite">Ready when you are</span>
+    <button id="music-play" type="button" aria-label="Play background music" title="Play or pause music">▶</button>
+    <button id="music-mute" type="button" aria-label="Mute music" aria-pressed="false" title="Mute or unmute music">♫</button>
+  </div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="ambient" aria-hidden="true"></div>
+  <div id="cloudscape" aria-hidden="true">
+    <span class="sky-moon"></span>
+    <span class="cloud one"></span>
+    <span class="cloud two"></span>
+    <span class="cloud three"></span>
+  </div>
+  <div id="butterfly-layer" aria-hidden="true"></div>
+  <div id="balloon-layer" aria-label="Tap a floating balloon to find a little message"></div>
+  <div class="magic-message" id="magic-message" role="status" aria-live="polite"></div>
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <span class="orbit-star one" aria-hidden="true">✦</span>
+    <span class="orbit-star two" aria-hidden="true">✧</span>
+    <span class="orbit-star three" aria-hidden="true">✧</span>
+    <span class="orbit-star four" aria-hidden="true">✦</span>
+    <div class="intro-content">
+      <span class="moon" aria-hidden="true"></span>
+      <div class="eyebrow">A little universe made for you</div>
+      <h1 id="intro-title">Hey Chandni... <span class="rose">♥</span></h1>
+      <p>Someone has created a little world just for you.</p>
+      <button class="button primary" id="open-surprise">Open Your Surprise <span aria-hidden="true">✧</span></button>
+      <span class="arrow-hint">Something special is waiting below <span aria-hidden="true">↓</span></span>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap">
+        <div class="eyebrow">The universe is celebrating you</div>
+        <h1><span class="year">HAPPY NEW YEAR 2027</span><span class="name">CHANDNI <span class="rose">♥</span></span></h1>
+        <p class="lead hero-note">Some people are not just a part of our lives, they make our lives more beautiful.</p>
+        <a class="button subtle" href="#letter">Wander through your little universe <span aria-hidden="true">↓</span></a>
+        <div class="hero-deco" aria-hidden="true">✧ ♡ ✦ ♡ ✧</div>
+      </div>
+      <a class="scroll-cue" href="#letter" aria-label="Scroll to the letter">A little love note is waiting ↓</a>
+    </section>
+
+    <section id="letter">
+      <div class="wrap narrow">
+        <div class="eyebrow">Written with all my heart</div>
+        <h2>A letter, <span class="gold">just for you</span></h2>
+        <p class="lead">Some things are too lovely not to say out loud.</p>
+        <div class="letter-wrap">
+          <div class="envelope" id="envelope">
+            <div class="envelope-flap" aria-hidden="true"></div>
+            <span class="seal" aria-hidden="true">♥</span>
+            <button class="button letter-open-button" id="read-letter" aria-expanded="false" aria-controls="letter-paper">Read My Letter <span aria-hidden="true">💌</span></button>
+            <article class="letter-paper glass" id="letter-paper" aria-label="A New Year letter for Chandni">
+              <p class="salutation">Dear Chandni,</p>
+              <p>I don't know how to explain how special you are, but I want you to know that your presence makes so many moments better.</p>
+              <p>Thank you for every laugh, every conversation, every silly moment and every memory.</p>
+              <p>I hope this new year brings you happiness, success, endless smiles and everything your heart wishes for.</p>
+              <p>No matter how much life changes, I hope our friendship always stays this beautiful.</p>
+              <p>You deserve all the happiness in the world.</p>
+              <p>Stay happy, keep smiling and never stop being the wonderful person you are.</p>
+              <p>Happy New Year, Chandni! <span class="rose">♥</span></p>
+              <div class="signature">Always in your corner ✨</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="memories" id="memories">
+      <div class="wrap">
+        <div class="eyebrow">Little moments, forever ours</div>
+        <h2>Our beautiful <span class="gold">memories</span></h2>
+        <p class="lead">Four little snapshots of all the happiness you bring.</p>
+        <div class="gallery" id="gallery">
+          <figure class="polaroid" style="--tilt:-3deg">
+            <div class="photo-frame has-photo"><img src="chand2.jpeg" alt="Your beautiful smile" data-photo="0"></div>
+            <figcaption>Your beautiful smile ♥</figcaption>
+            <label class="upload-label">＋ Add original photo<input type="file" accept="image/*" aria-label="Choose original photo one"></label>
+          </figure>
+          <figure class="polaroid" style="--tilt:2deg">
+            <div class="photo-frame has-photo"><img src="chand.jpeg" alt="A little piece of happiness" data-photo="1"></div>
+            <figcaption>A little piece of happiness</figcaption>
+            <label class="upload-label">＋ Add original photo<input type="file" accept="image/*" aria-label="Choose original photo two"></label>
+          </figure>
+          <figure class="polaroid" style="--tilt:-1.5deg">
+            <div class="photo-frame has-photo"><img src="chand1.jpeg" alt="Simply Chandni" data-photo="2"></div>
+            <figcaption>Simply Chandni ✨</figcaption>
+            <label class="upload-label">＋ Add original photo<input type="file" accept="image/*" aria-label="Choose original photo three"></label>
+          </figure>
+          <figure class="polaroid" style="--tilt:3deg">
+            <div class="photo-frame has-photo"><img src="hnand4.jpeg" alt="A memory worth keeping" data-photo="3"></div>
+            <figcaption>A memory worth keeping</figcaption>
+            <label class="upload-label">＋ Add original photo<input type="file" accept="image/*" aria-label="Choose original photo four"></label>
+          </figure>
+        </div>
+        <div class="gallery-tools">
+          <button class="button" id="start-slideshow" disabled>See your memories <span aria-hidden="true">✦</span></button>
+        </div>
+        <p class="gallery-note">Your four original photos are ready above. You can choose replacements for this visit; replacement previews stay in this browser and reset when you refresh.</p>
+      </div>
+    </section>
+
+    <section id="promises">
+      <div class="wrap narrow">
+        <div class="eyebrow">A few things I mean with all my heart</div>
+        <h2>Some promises <span class="gold">for you</span> <span class="rose">♥</span></h2>
+        <p class="lead">For this year, and for all the ordinary days in between.</p>
+        <div class="promises-grid">
+          <div class="promise-card"><span class="star">✦</span>I will always support your dreams.</div>
+          <div class="promise-card"><span class="star">✦</span>I will always try to make you smile.</div>
+          <div class="promise-card"><span class="star">✦</span>I will listen whenever you need someone.</div>
+          <div class="promise-card"><span class="star">✦</span>I will always cherish our friendship.</div>
+          <div class="promise-card"><span class="star">✦</span>I hope we create countless beautiful memories together.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="question">
+      <div class="wrap">
+        <div class="eyebrow">A tiny question, with a very big answer</div>
+        <h2>One small question <span class="gold">for you</span> <span class="rose">👀</span></h2>
+        <div class="question-card glass">
+          <h3>Do you know how special you are?</h3>
+          <div class="answer-buttons">
+            <button class="button answer" data-answer="yes">Of Course! <span aria-hidden="true">♥</span></button>
+            <button class="button answer" data-answer="more">Tell Me More <span aria-hidden="true">🥺</span></button>
+          </div>
+          <p class="answer-message" id="answer-message" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="final" id="final">
+      <div class="wrap narrow">
+        <div class="eyebrow">One last wish before the next adventure</div>
+        <p class="toast">MY FIRST TOAST OF 2027</p>
+        <h2>To you,<br>Chandni. <span class="rose">♥</span></h2>
+        <p class="lead">May every wish find its way to you. May your days be gentle, your laughter loud, and this whole new year feel like it was made for you.</p>
+        <p class="serif gold" style="font-size:clamp(21px, 3vw, 27px); margin:28px 0">You are a little bit of magic in my world.</p>
+        <button class="button primary" id="celebrate">Send one more wish into the stars <span aria-hidden="true">✧</span></button>
+      </div>
+    </section>
+
+    <section class="added-section" id="countdown">
+      <div class="wrap narrow">
+        <div class="eyebrow">A brand-new chapter is almost here</div>
+        <h2>Counting down to <span class="gold">our next adventure</span></h2>
+        <p class="lead">Every new year is another chance for beautiful memories together.</p>
+        <div class="countdown-panel glass">
+          <div class="eyebrow">Until the first moments of 2027</div>
+          <div class="countdown" aria-label="Countdown to New Year 2027">
+            <div class="count-unit"><span class="count-number" id="count-days">00</span><span class="count-label">Days</span></div>
+            <div class="count-unit"><span class="count-number" id="count-hours">00</span><span class="count-label">Hours</span></div>
+            <div class="count-unit"><span class="count-number" id="count-minutes">00</span><span class="count-label">Minutes</span></div>
+            <div class="count-unit"><span class="count-number" id="count-seconds">00</span><span class="count-label">Seconds</span></div>
+          </div>
+          <p class="countdown-note" id="countdown-note" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="added-section" id="garden">
+      <div class="wrap">
+        <div class="eyebrow">A quiet little corner of magic</div>
+        <h2>The butterfly &amp; <span class="gold">secret garden</span></h2>
+        <p class="lead">A moonlit place where all the little lovely things come to visit.</p>
+        <div class="garden-stage" aria-hidden="true">
+          <span class="garden-moon"></span>
+          <span class="garden-flower" style="--flower-left:12%;--stem-height:92px;--sway:2.8s"></span>
+          <span class="garden-flower" style="--flower-left:25%;--stem-height:128px;--sway:3.3s"></span>
+          <span class="garden-flower" style="--flower-left:38%;--stem-height:83px;--sway:2.5s"></span>
+          <span class="garden-flower" style="--flower-left:61%;--stem-height:115px;--sway:3.6s"></span>
+          <span class="garden-flower" style="--flower-left:76%;--stem-height:91px;--sway:2.9s"></span>
+          <span class="garden-flower" style="--flower-left:88%;--stem-height:137px;--sway:3.2s"></span>
+          <span class="firefly" style="--fly-left:17%;--fly-top:38%;--fly-speed:3.8s"></span>
+          <span class="firefly" style="--fly-left:31%;--fly-top:22%;--fly-speed:4.5s"></span>
+          <span class="firefly" style="--fly-left:49%;--fly-top:43%;--fly-speed:3.4s"></span>
+          <span class="firefly" style="--fly-left:70%;--fly-top:27%;--fly-speed:5s"></span>
+          <span class="firefly" style="--fly-left:84%;--fly-top:48%;--fly-speed:4.1s"></span>
+          <span class="garden-petal" style="--petal-left:14%;--petal-speed:7s"></span>
+          <span class="garden-petal" style="--petal-left:42%;--petal-speed:8.5s;animation-delay:-3s"></span>
+          <span class="garden-petal" style="--petal-left:77%;--petal-speed:7.8s;animation-delay:-5s"></span>
+        </div>
+        <p class="garden-copy">Some things are beautiful without trying. Just like your smile, Chandni.</p>
+      </div>
+    </section>
+
+    <section class="added-section" id="wish">
+      <div class="wrap narrow">
+        <div class="eyebrow">A little message from the night sky</div>
+        <h2>Make a wish, <span class="gold">Chandni</span></h2>
+        <p class="lead">Catch the shooting star and let the universe send you a little reminder.</p>
+        <div class="wish-sky">
+          <div class="wish-stars" aria-hidden="true"></div>
+          <button class="shooting-star" id="make-wish" aria-label="Catch the shooting star and reveal a wish">✦</button>
+          <div class="wish-card glass" id="wish-card" aria-live="polite">A wish is crossing the sky just for you…</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="added-section" id="cake">
+      <div class="wrap narrow">
+        <div class="eyebrow">A wish deserves a little celebration</div>
+        <h2>A little celebration <span class="gold">for Chandni</span></h2>
+        <p class="lead">Close your eyes, make a wish, and tap the cake when you're ready.</p>
+        <div class="cake-stage">
+          <button class="cake-button" id="blow-candles" aria-label="Blow out the candles on Chandni's celebration cake">
+            <span class="cake-tier bottom"><span class="cake-icing"></span></span>
+            <span class="cake-tier top"><span class="cake-icing"></span></span>
+            <span class="candle candle-left"><span class="flame"></span></span>
+            <span class="candle"><span class="flame"></span></span>
+            <span class="candle candle-right"><span class="flame"></span></span>
+            <span class="cake-plate"></span>
+          </button>
+          <p class="cake-wish" id="cake-wish" aria-live="polite">Make a wish, Chandni…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-section" id="mirror-library">
+      <div class="wrap">
+        <div class="eyebrow">A little magic, reflected back to you</div>
+        <h2>Two tiny worlds of <span class="gold">wonder</span></h2>
+        <div class="paired-worlds">
+          <article class="world-card">
+            <div class="world-label">Magic Mirror</div>
+            <h3>A kinder reflection</h3>
+            <button class="magic-mirror" id="magic-mirror" type="button" aria-label="Look into the magic mirror for an affirmation">Look within ✧</button>
+            <p class="world-output" id="mirror-message" aria-live="polite">A lovely truth is waiting in the glass.</p>
+            <button class="easter-star" type="button" data-secret="The loveliest thing in this whole little universe is you. ♥" aria-label="A hidden mirror surprise">✦</button>
+          </article>
+          <article class="world-card">
+            <div class="world-label">Library of Little Things</div>
+            <h3>Choose a little book</h3>
+            <div class="book-shelf" role="group" aria-label="Pick a book to read">
+              <button class="little-book" type="button" data-book="smiles" style="--book-color:#a96e9c">Smiles</button>
+              <button class="little-book" type="button" data-book="happy" style="--book-color:#c99568">Happiness</button>
+              <button class="little-book" type="button" data-book="dreams" style="--book-color:#7377ac">Dreams</button>
+              <button class="little-book" type="button" data-book="friendship" style="--book-color:#718f83">Friendship</button>
+              <button class="little-book" type="button" data-book="adventures" style="--book-color:#876ca5">Adventures</button>
+            </div>
+            <p class="world-output" id="library-message" aria-live="polite">Every little book holds a thought worth keeping.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-section" id="message-planets">
+      <div class="wrap">
+        <div class="eyebrow">Messages from a very friendly universe</div>
+        <h2>Pick your own <span class="gold">little planet</span></h2>
+        <div class="paired-worlds">
+          <article class="world-card">
+            <div class="world-label">Emotional Message Machine</div>
+            <h3>A message, just because</h3>
+            <div class="message-machine" aria-hidden="true"><div class="machine-window">A little note for you</div></div>
+            <button class="world-button" id="generate-message" type="button">Make me a message ✨</button>
+            <p class="world-output" id="machine-message" aria-live="polite">There are lots of little notes tucked inside.</p>
+          </article>
+          <article class="world-card">
+            <div class="world-label">Planet of Dreams</div>
+            <h3>Choose what you need</h3>
+            <div class="planet-field" role="group" aria-label="Planets of happiness, success, peace, love, adventure and dreams">
+              <button class="dream-planet" type="button" data-planet="Happiness" style="--planet:#f5ac83;--planet-size:68px" aria-label="Planet of happiness">☀</button>
+              <button class="dream-planet" type="button" data-planet="Success" style="--planet:#e5ca78;--planet-size:55px" aria-label="Planet of success">✦</button>
+              <button class="dream-planet" type="button" data-planet="Peace" style="--planet:#91c5c6;--planet-size:61px" aria-label="Planet of peace">☾</button>
+              <button class="dream-planet" type="button" data-planet="Love" style="--planet:#e784b2;--planet-size:73px" aria-label="Planet of love">♥</button>
+              <button class="dream-planet" type="button" data-planet="Adventure" style="--planet:#a990dd;--planet-size:54px" aria-label="Planet of adventure">↗</button>
+              <button class="dream-planet" type="button" data-planet="Dreams" style="--planet:#8b9bda;--planet-size:65px" aria-label="Planet of dreams">✧</button>
+            </div>
+            <p class="world-output" id="planet-message" aria-live="polite">Tap a planet and see what it has for you.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-section" id="rain-capsule">
+      <div class="wrap">
+        <div class="eyebrow">A soft place to pause, and a note from the future</div>
+        <h2>Waves of <span class="gold">wonder</span></h2>
+        <div class="paired-worlds">
+          <article class="world-card">
+            <div class="world-label">Infinity Rain World</div>
+            <h3>A little ocean in the sky</h3>
+            <div class="rain-world" id="rain-world" aria-label="A shimmering, rainbow-coloured water world">
+              <span class="rain-wave"></span><span class="rain-wave"></span>
+            </div>
+            <button class="world-button" id="rain-ripple" type="button">Send a little ripple</button>
+            <button class="easter-star" type="button" data-secret="Somewhere, the universe is saving a little sparkle just for you." aria-label="A hidden water-world surprise">✧</button>
+            <p class="world-output" id="rain-message" aria-live="polite">A calm little wave is on its way.</p>
+          </article>
+          <article class="world-card">
+            <div class="world-label">Time Capsule 2027</div>
+            <h3>A note for future you</h3>
+            <button class="capsule" id="open-capsule" type="button" aria-label="Open your New Year 2027 time capsule">✉</button>
+            <button class="world-button" id="capsule-button" type="button" aria-expanded="false" aria-controls="capsule-message">Open the time capsule</button>
+            <p class="world-output" id="capsule-message" aria-live="polite">Sealed with a little stardust. Open when you're ready.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-section" id="mood-constellation">
+      <div class="wrap">
+        <div class="eyebrow">Every feeling deserves a gentle place</div>
+        <h2>The garden is here <span class="gold">for you</span></h2>
+        <div class="paired-worlds">
+          <article class="world-card">
+            <div class="world-label">Interactive Mood Garden</div>
+            <h3>How are you feeling?</h3>
+            <div class="mood-garden" id="mood-garden" data-mood="Dreamy" aria-hidden="true">🌙 ✿ ✨</div>
+            <div class="world-chips" role="group" aria-label="Choose a mood">
+              <button class="world-chip mood-choice" data-mood="Happy" type="button">Happy</button>
+              <button class="world-chip mood-choice" data-mood="Sad" type="button">Sad</button>
+              <button class="world-chip mood-choice" data-mood="Tired" type="button">Tired</button>
+              <button class="world-chip mood-choice" data-mood="Excited" type="button">Excited</button>
+              <button class="world-chip mood-choice" data-mood="Dreamy" type="button">Dreamy</button>
+            </div>
+            <p class="world-output" id="mood-message" aria-live="polite">Every version of you deserves gentleness.</p>
+          </article>
+          <article class="world-card">
+            <div class="world-label">Constellation of Friendship</div>
+            <h3>Light up our little sky</h3>
+            <div class="constellation" id="constellation">
+              <svg viewBox="0 0 300 220" aria-hidden="true"><path d="M150 177 C129 157 74 119 70 82 C65 42 119 29 150 68 C181 29 235 42 230 82 C226 119 171 157 150 177Z"></path></svg>
+              <button class="constellation-star" style="left:48%;top:6%" data-star="0" type="button" aria-label="Explore friendship star one">✦</button>
+              <button class="constellation-star" style="left:28%;top:12%" data-star="1" type="button" aria-label="Explore friendship star two">✦</button>
+              <button class="constellation-star" style="left:14%;top:31%" data-star="2" type="button" aria-label="Explore friendship star three">✦</button>
+              <button class="constellation-star" style="left:18%;top:51%" data-star="3" type="button" aria-label="Explore friendship star four">✦</button>
+              <button class="constellation-star" style="left:48%;top:77%" data-star="4" type="button" aria-label="Explore friendship star five">✦</button>
+              <button class="constellation-star" style="left:78%;top:51%" data-star="5" type="button" aria-label="Explore friendship star six">✦</button>
+              <button class="constellation-star" style="left:82%;top:31%" data-star="6" type="button" aria-label="Explore friendship star seven">✦</button>
+              <button class="constellation-star" style="left:64%;top:12%" data-star="7" type="button" aria-label="Explore friendship star eight">✦</button>
+            </div>
+            <p class="world-output" id="constellation-message" aria-live="polite">Touch each star to draw a heart in the sky.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-section" id="cinema-staircase">
+      <div class="wrap">
+        <div class="eyebrow">A tiny story, and five steps toward your dreams</div>
+        <h2>Press play on <span class="gold">possibility</span></h2>
+        <div class="paired-worlds">
+          <article class="world-card">
+            <div class="world-label">Dream Cinema</div>
+            <h3>A little film for your heart</h3>
+            <div class="cinema-screen" id="cinema-screen">
+              <div><div class="cinema-art" id="cinema-art" aria-hidden="true">🌙</div><p class="cinema-caption" id="cinema-caption" aria-live="polite">Once upon a new year, a kind heart kept choosing hope.</p></div>
+            </div>
+            <div class="world-actions" style="justify-content:center;margin-top:16px">
+              <button class="world-button" id="cinema-next" type="button">Next little scene →</button>
+            </div>
+          </article>
+          <article class="world-card">
+            <div class="world-label">Infinite Staircase</div>
+            <h3>Take it one step at a time</h3>
+            <div class="staircase" role="group" aria-label="Five encouraging steps">
+              <button class="stair-step" data-step="0" type="button"><span>01 · Begin where you are</span><span>✦</span></button>
+              <button class="stair-step" data-step="1" type="button"><span>02 · Believe in your pace</span><span>✦</span></button>
+              <button class="stair-step" data-step="2" type="button"><span>03 · Let yourself grow</span><span>✦</span></button>
+              <button class="stair-step" data-step="3" type="button"><span>04 · Keep your hope close</span><span>✦</span></button>
+              <button class="stair-step" data-step="4" type="button"><span>05 · Your dreams are worth it</span><span>✦</span></button>
+            </div>
+            <p class="world-output" id="step-message" aria-live="polite">Tap a step for a little encouragement.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-section" id="radio-crystal">
+      <div class="wrap">
+        <div class="eyebrow">A frequency of kindness, tuned just for you</div>
+        <h2>Turn the dial to <span class="gold">wonder</span></h2>
+        <div class="paired-worlds">
+          <article class="world-card">
+            <div class="world-label">Secret Radio</div>
+            <h3>A station for this moment</h3>
+            <div class="radio-dial" aria-hidden="true">♫</div>
+            <div class="world-chips" role="group" aria-label="Choose a secret radio station">
+              <button class="world-chip radio-station" data-station="Happiness" type="button">Happiness</button>
+              <button class="world-chip radio-station" data-station="Motivation" type="button">Motivation</button>
+              <button class="world-chip radio-station" data-station="Friendship" type="button">Friendship</button>
+              <button class="world-chip radio-station" data-station="Dreams" type="button">Dreams</button>
+            </div>
+            <p class="world-output" id="radio-message" aria-live="polite">Choose a station and find a little signal of joy.</p>
+          </article>
+          <article class="world-card">
+            <div class="world-label">Crystal Ball of Destiny</div>
+            <h3>A bright little maybe</h3>
+            <button class="crystal-ball" id="crystal-ball" type="button" aria-label="Ask the crystal ball for a positive prediction">✧</button>
+            <p class="world-output" id="crystal-message" aria-live="polite">The future has something lovely in store.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-section" id="origami-aurora">
+      <div class="wrap">
+        <div class="eyebrow">A paper-sky postcard from the north</div>
+        <h2>Folded with <span class="gold">wonder</span></h2>
+        <div class="paired-worlds">
+          <article class="world-card">
+            <div class="world-label">Origami Paper Universe</div>
+            <h3>Little things take flight</h3>
+            <div class="paper-universe" id="paper-universe" aria-label="Folded paper birds and a flower">
+              <button class="paper-bird" style="--bird-x:18%;--bird-y:22%;--bird-tilt:-12deg" type="button" aria-label="Unfold a paper bird">🕊</button>
+              <button class="paper-bird" style="--bird-x:58%;--bird-y:48%;--bird-tilt:9deg" type="button" aria-label="Unfold another paper bird">🕊</button>
+              <span class="paper-flower" aria-hidden="true">✿</span>
+            </div>
+            <p class="world-output" id="paper-message" aria-live="polite">As you find this little world, its paper wings unfold.</p>
+          </article>
+          <article class="world-card">
+            <div class="world-label">Aurora Observatory</div>
+            <h3>A sky that keeps glowing</h3>
+            <div class="aurora-sky" aria-hidden="true">
+              <span class="aurora-ribbon"></span><span class="aurora-ribbon"></span><span class="aurora-stars">✦　·　✧　·　✦</span>
+            </div>
+            <p class="world-output">Even the longest night makes room for a little light. Keep being yours. ✨</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-section" id="glass-elevator">
+      <div class="wrap">
+        <div class="eyebrow">Colourful windows and doors to new feelings</div>
+        <h2>Choose where the <span class="gold">light goes</span></h2>
+        <div class="paired-worlds">
+          <article class="world-card">
+            <div class="world-label">Stained Glass World</div>
+            <h3>Pick a little window</h3>
+            <div class="glass-window" role="group" aria-label="Six glowing glass windows">
+              <button class="glass-pane" style="--pane-color:#e88eb8" data-pane="smile" type="button" aria-label="Pink window">♥</button>
+              <button class="glass-pane" style="--pane-color:#a58de0" data-pane="dream" type="button" aria-label="Lavender window">✧</button>
+              <button class="glass-pane" style="--pane-color:#e2bf79" data-pane="shine" type="button" aria-label="Golden window">✦</button>
+              <button class="glass-pane" style="--pane-color:#80b8ae" data-pane="peace" type="button" aria-label="Mint window">❋</button>
+              <button class="glass-pane" style="--pane-color:#d58cab" data-pane="friend" type="button" aria-label="Rose window">♡</button>
+              <button class="glass-pane" style="--pane-color:#83a8d1" data-pane="hope" type="button" aria-label="Blue window">☾</button>
+            </div>
+            <p class="world-output" id="glass-message" aria-live="polite">A kind thought is shining behind each pane.</p>
+          </article>
+          <article class="world-card">
+            <div class="world-label">Magical Elevator</div>
+            <h3>Which floor feels right?</h3>
+            <div class="elevator" id="elevator">
+              <div class="elevator-display" id="elevator-display" aria-live="polite">Choose a floor</div>
+              <div class="elevator-doors"><span class="elevator-door"></span><span class="elevator-door"></span></div>
+            </div>
+            <div class="world-chips" role="group" aria-label="Choose an elevator floor">
+              <button class="world-chip elevator-floor" data-floor="Happiness" type="button">Happiness</button>
+              <button class="world-chip elevator-floor" data-floor="Dreams" type="button">Dreams</button>
+              <button class="world-chip elevator-floor" data-floor="Memories" type="button">Memories</button>
+              <button class="world-chip elevator-floor" data-floor="Future" type="button">Future</button>
+            </div>
+            <p class="world-output" id="elevator-message" aria-live="polite">Every floor has a little something for you.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-section" id="seasons-islands">
+      <div class="wrap">
+        <div class="eyebrow">A year of feelings, a sky full of places</div>
+        <h2>Find your own <span class="gold">season</span></h2>
+        <div class="paired-worlds">
+          <article class="world-card">
+            <div class="world-label">Four Seasons Garden</div>
+            <h3>Every season has its beauty</h3>
+            <div class="season-scene" id="season-scene" data-season="Spring" aria-hidden="true">🌸　☀　🌱</div>
+            <div class="world-chips" role="group" aria-label="Choose a season">
+              <button class="world-chip season-choice" data-season="Spring" type="button">Spring</button>
+              <button class="world-chip season-choice" data-season="Summer" type="button">Summer</button>
+              <button class="world-chip season-choice" data-season="Autumn" type="button">Autumn</button>
+              <button class="world-chip season-choice" data-season="Winter" type="button">Winter</button>
+            </div>
+            <p class="world-output" id="season-message" aria-live="polite">You can bloom in your own time.</p>
+          </article>
+          <article class="world-card">
+            <div class="world-label">Floating Island Map</div>
+            <h3>Choose a faraway place</h3>
+            <div class="island-map" role="group" aria-label="Map of floating surprise islands">
+              <button class="dream-island" style="--island-x:10%;--island-y:22%" data-island="Laughter" type="button">☁ Laughs</button>
+              <button class="dream-island" style="--island-x:56%;--island-y:12%" data-island="Courage" type="button">✦ Courage</button>
+              <button class="dream-island" style="--island-x:34%;--island-y:56%" data-island="Calm" type="button">☾ Calm</button>
+              <button class="dream-island" style="--island-x:68%;--island-y:60%" data-island="Adventure" type="button">♡ Adventure</button>
+            </div>
+            <p class="world-output" id="island-message" aria-live="polite">Every island has a little surprise to share.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-section" id="portal-theatre">
+      <div class="wrap">
+        <div class="eyebrow">Step through colour, into a tiny story</div>
+        <h2>Light up the <span class="gold">unknown</span></h2>
+        <div class="paired-worlds">
+          <article class="world-card">
+            <div class="world-label">Portal of Colours</div>
+            <h3>A new colour, a new little world</h3>
+            <button class="color-portal" id="color-portal" type="button" aria-label="Travel through a portal of changing colours">✧</button>
+            <button class="world-button" id="portal-next" type="button">Open another colour</button>
+            <p class="world-output" id="portal-message" aria-live="polite">Every colour has a story to tell.</p>
+          </article>
+          <article class="world-card">
+            <div class="world-label">Shadow Theatre</div>
+            <h3>A tiny story about showing up</h3>
+            <div class="shadow-stage" id="shadow-stage" data-scene="0">
+              <span class="shadow-moon" aria-hidden="true"></span>
+              <div class="shadow-figures" id="shadow-figures" aria-hidden="true">♟　♟</div>
+            </div>
+            <button class="world-button" id="shadow-next" type="button" style="margin-top:14px">Play the next scene</button>
+            <p class="world-output" id="shadow-message" aria-live="polite">One friend noticed. One friend stayed. A little light appeared.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-section" id="weather-puzzle">
+      <div class="wrap">
+        <div class="eyebrow">A forecast of kindness, made one light at a time</div>
+        <h2>There is always a little <span class="gold">sunshine</span></h2>
+        <div class="paired-worlds">
+          <article class="world-card">
+            <div class="world-label">Emotional Weather Station</div>
+            <h3>Choose a little forecast</h3>
+            <div class="weather-scene" id="weather-scene" data-weather="Starry" aria-hidden="true">🌙</div>
+            <div class="world-chips" role="group" aria-label="Choose today's magical weather">
+              <button class="world-chip weather-choice" data-weather="Sunny" type="button">Sunny</button>
+              <button class="world-chip weather-choice" data-weather="Rainy" type="button">Rainy</button>
+              <button class="world-chip weather-choice" data-weather="Starry" type="button">Starry</button>
+              <button class="world-chip weather-choice" data-weather="Breezy" type="button">Breezy</button>
+            </div>
+            <p class="world-output" id="weather-message" aria-live="polite">A warm thought is in the forecast.</p>
+          </article>
+          <article class="world-card">
+            <div class="world-label">Puzzle of Light</div>
+            <h3>Bring a little heart to life</h3>
+            <div class="light-puzzle" id="light-puzzle" role="group" aria-label="Tap all nine pieces to reveal the friendship heart">
+              <button class="puzzle-tile" type="button" aria-label="Light puzzle piece one">✧</button>
+              <button class="puzzle-tile" type="button" aria-label="Light puzzle piece two">✧</button>
+              <button class="puzzle-tile" type="button" aria-label="Light puzzle piece three">✧</button>
+              <button class="puzzle-tile" type="button" aria-label="Light puzzle piece four">✧</button>
+              <button class="puzzle-tile" type="button" aria-label="Light puzzle piece five">✧</button>
+              <button class="puzzle-tile" type="button" aria-label="Light puzzle piece six">✧</button>
+              <button class="puzzle-tile" type="button" aria-label="Light puzzle piece seven">✧</button>
+              <button class="puzzle-tile" type="button" aria-label="Light puzzle piece eight">✧</button>
+              <button class="puzzle-tile" type="button" aria-label="Light puzzle piece nine">✧</button>
+            </div>
+            <p class="puzzle-art" id="puzzle-art" aria-live="polite">0 / 9 pieces of light</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-section" id="awards-chapter">
+      <div class="wrap">
+        <div class="eyebrow">A little celebration of all the lovely things that are you</div>
+        <h2>Tonight's very important <span class="gold">awards</span></h2>
+        <div class="paired-worlds">
+          <article class="world-card">
+            <div class="world-label">Chandni Awards</div>
+            <h3>Completely official, obviously</h3>
+            <div class="award-grid" role="group" aria-label="Tap an award to hear why you earned it">
+              <button class="award" data-award="Your smile can turn a whole day around." type="button"><span>👑</span>Queen of Smiles</button>
+              <button class="award" data-award="You have a gift for making people feel welcome." type="button"><span>✨</span>Happiness Creator</button>
+              <button class="award" data-award="There is only one you, and that is already wonderful." type="button"><span>💖</span>Special Human Award</button>
+              <button class="award" data-award="Your dreams have a very determined person cheering them on." type="button"><span>🌙</span>Dream Chaser</button>
+              <button class="award" data-award="Your kindness deserves its own little trophy." type="button"><span>🌷</span>Kindness in Bloom</button>
+              <button class="award" data-award="You make ordinary memories feel golden." type="button"><span>🏆</span>Memory Maker</button>
+            </div>
+            <p class="world-output" id="award-message" aria-live="polite">Tap an award to see why it belongs to you.</p>
+          </article>
+          <article class="world-card">
+            <div class="world-label">Final Unlocked Chapter</div>
+            <h3>A few more words to keep</h3>
+            <div class="chapter-lines" id="chapter-lines" aria-live="polite">
+              <p class="chapter-line" aria-hidden="true">You do not have to be perfect to be deeply loved.</p>
+              <p class="chapter-line" aria-hidden="true">Your quiet strength and your bright laughter both matter.</p>
+              <p class="chapter-line" aria-hidden="true">Wherever this year takes you, you never have to face it alone.</p>
+              <p class="chapter-line" aria-hidden="true">I am grateful for every little piece of our friendship.</p>
+              <p class="chapter-line" aria-hidden="true">Happy New Year, Chandni. May this be a year that loves you back. ♥</p>
+            </div>
+            <button class="world-button" id="unlock-chapter" type="button" style="margin-top:14px">Unlock the next line ✦</button>
+            <p class="world-output" id="chapter-progress" aria-live="polite">Chapter sealed with love.</p>
+            <button class="easter-star" type="button" data-secret="You made it all the way here. I hope the year ahead is as lovely as your heart." aria-label="One last hidden surprise">✧</button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Created with all my love, for Chandni <span>♥</span> · Happy New Year 2027</footer>
+
+  <div class="slideshow" id="slideshow" role="dialog" aria-modal="true" aria-label="Memory slideshow" aria-hidden="true">
+    <button class="slide-close" id="slide-close" aria-label="Close slideshow">×</button>
+    <button class="slide-prev" id="slide-prev" aria-label="Previous photo">‹</button>
+    <figure class="slide-card">
+      <img id="slide-image" alt="">
+      <figcaption id="slide-caption"></figcaption>
+      <p class="slide-count" id="slide-count"></p>
+    </figure>
+    <button class="slide-next" id="slide-next" aria-label="Next photo">›</button>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("stars");
+      const context = canvas.getContext("2d");
+      let reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const balloonLayer = document.getElementById("balloon-layer");
+      const butterflyLayer = document.getElementById("butterfly-layer");
+      const magicMessage = document.getElementById("magic-message");
+      const audio = document.getElementById("bg-music");
+      const musicPlayer = document.getElementById("music-player");
+      const musicPlayButton = document.getElementById("music-play");
+      const musicMuteButton = document.getElementById("music-mute");
+      const musicStatus = document.getElementById("music-status");
+      const preloader = document.getElementById("preloader");
+      let stars = [];
+      let animationFrame;
+      let magicalWorldStarted = false;
+      let secretBalloonPopped = false;
+      let messageTimer;
+      let loaderTimer;
+      let butterflyTimer;
+      let musicStarted = false;
+      let musicIsPlaying = false;
+      let musicAttempt = 0;
+      let musicStatusTimer;
+      let musicStatusMessage = "";
+      audio.volume = .38;
+
+      if (reducedMotion) document.documentElement.classList.add("reduce-motion");
+
+      function hidePreloader() {
+        if (!preloader || preloader.classList.contains("is-hidden")) return;
+        window.clearTimeout(loaderTimer);
+        preloader.classList.add("is-hidden");
+      }
+
+      window.addEventListener("load", hidePreloader, { once: true });
+      loaderTimer = window.setTimeout(hidePreloader, 1800);
+
+      function clearMusicStatusTimer() {
+        window.clearTimeout(musicStatusTimer);
+        musicStatusTimer = undefined;
+      }
+
+      function logMusicEvent(eventName) {
+        const error = audio.error;
+        const details = {
+          code: error ? error.code : null,
+          message: error ? error.message : "",
+          src: audio.currentSrc,
+          readyState: audio.readyState,
+          networkState: audio.networkState
+        };
+        if (eventName === "error") console.error("[background music] " + eventName, details);
+        else console.warn("[background music] " + eventName, details);
+      }
+
+      function scheduleMusicStatusNotice(attempt) {
+        clearMusicStatusTimer();
+        musicStatusTimer = window.setTimeout(() => {
+          if (attempt !== musicAttempt || audio.paused || audio.error || musicIsPlaying) return;
+          musicStatusMessage = "Music is still buffering. Check that song.mp3 is available through Live Server, then tap Play to retry.";
+          syncMusicPlayer();
+          logMusicEvent("buffering");
+        }, 15000);
+      }
+
+      function syncMusicPlayer() {
+        const playbackRequested = !audio.paused && !audio.ended && !audio.error;
+        const isPlaying = playbackRequested && musicIsPlaying;
+        musicPlayer.classList.toggle("is-playing", isPlaying);
+        musicPlayButton.textContent = playbackRequested ? "Ⅱ" : "▶";
+        musicPlayButton.setAttribute("aria-label", playbackRequested ? "Pause background music" : "Play background music");
+        musicMuteButton.textContent = audio.muted ? "◌" : "♫";
+        musicMuteButton.setAttribute("aria-label", audio.muted ? "Unmute music" : "Mute music");
+        musicMuteButton.setAttribute("aria-pressed", String(audio.muted));
+        if (audio.error) musicStatus.textContent = "Music playback error. See console for details.";
+        else if (musicStatusMessage) musicStatus.textContent = musicStatusMessage;
+        else if (isPlaying) musicStatus.textContent = audio.muted ? "Playing · muted" : "Now playing";
+        else if (playbackRequested && audio.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) musicStatus.textContent = "Starting music…";
+        else if (playbackRequested) musicStatus.textContent = audio.currentTime > 0 ? "Buffering music…" : "Loading music…";
+        else musicStatus.textContent = musicStarted ? "Music paused" : "Ready when you are";
+      }
+
+      function handleMusicPlayError(error, attempt) {
+        if (attempt !== musicAttempt) return;
+        clearMusicStatusTimer();
+        if (error.name === "AbortError" && audio.paused) {
+          syncMusicPlayer();
+          return;
+        }
+        console.error("Audio play error:", error);
+        musicIsPlaying = false;
+        musicStatusMessage = error.name === "NotAllowedError"
+          ? "Playback was blocked. Tap Play to allow music."
+          : error.name === "NotSupportedError"
+            ? "This browser does not support this audio format. See console for details."
+            : "Music could not start. Check the browser console for details.";
+        syncMusicPlayer();
+      }
+
+      function handleMusicBuffering(eventName) {
+        logMusicEvent(eventName);
+        musicIsPlaying = false;
+        musicStatusMessage = "";
+        syncMusicPlayer();
+        if (!audio.paused && !audio.error) scheduleMusicStatusNotice(musicAttempt);
+      }
+
+      function startMusic() {
+        musicStarted = true;
+        musicStatusMessage = "";
+        const attempt = ++musicAttempt;
+        clearMusicStatusTimer();
+        musicIsPlaying = false;
+        musicStatus.textContent = "Starting music…";
+        let playRequest;
+        try {
+          playRequest = audio.play();
+        } catch (error) {
+          handleMusicPlayError(error, attempt);
+          return;
+        }
+
+        if (playRequest && typeof playRequest.then === "function") {
+          playRequest.then(() => {
+            if (attempt !== musicAttempt) return;
+            clearMusicStatusTimer();
+            syncMusicPlayer();
+          }).catch((error) => handleMusicPlayError(error, attempt));
+        }
+        scheduleMusicStatusNotice(attempt);
+      }
+
+      ["play", "volumechange", "canplay"].forEach((eventName) => {
+        audio.addEventListener(eventName, syncMusicPlayer);
+      });
+      audio.addEventListener("playing", () => {
+        musicIsPlaying = true;
+        musicStatusMessage = "";
+        clearMusicStatusTimer();
+        syncMusicPlayer();
+      });
+      audio.addEventListener("canplaythrough", () => {
+        if (audio.paused) clearMusicStatusTimer();
+        syncMusicPlayer();
+      });
+      audio.addEventListener("pause", () => {
+        musicIsPlaying = false;
+        musicStatusMessage = "";
+        clearMusicStatusTimer();
+        syncMusicPlayer();
+      });
+      audio.addEventListener("waiting", () => handleMusicBuffering("waiting"));
+      audio.addEventListener("stalled", () => handleMusicBuffering("stalled"));
+      audio.addEventListener("ended", () => {
+        musicIsPlaying = false;
+        clearMusicStatusTimer();
+        syncMusicPlayer();
+      });
+      audio.addEventListener("error", () => {
+        logMusicEvent("error");
+        musicIsPlaying = false;
+        clearMusicStatusTimer();
+        syncMusicPlayer();
+      });
+      musicPlayButton.addEventListener("click", () => {
+        if (audio.paused) startMusic();
+        else audio.pause();
+      });
+      musicMuteButton.addEventListener("click", () => {
+        audio.muted = !audio.muted;
+        syncMusicPlayer();
+      });
+
+      const motionToggle = document.getElementById("motion-toggle");
+      function syncMotionPreference() {
+        document.documentElement.classList.toggle("reduce-motion", reducedMotion);
+        motionToggle.setAttribute("aria-pressed", String(reducedMotion));
+        motionToggle.textContent = "Reduce motion: " + (reducedMotion ? "On" : "Off");
+        window.cancelAnimationFrame(animationFrame);
+        drawStars();
+        balloonLayer.querySelectorAll(".balloon").forEach((balloon, index) => {
+          balloon.classList.toggle("is-static", reducedMotion);
+          if (reducedMotion) {
+            balloon.style.setProperty("--static-bottom", (12 + index % 5 * 15) + "%");
+            balloon.style.animation = "none";
+          } else {
+            balloon.style.removeProperty("animation");
+            balloon.style.removeProperty("bottom");
+            balloon.style.setProperty("--delay", "0s");
+          }
+        });
+        if (!reducedMotion && magicalWorldStarted) startButterflyFlights();
+      }
+      motionToggle.addEventListener("click", () => {
+        reducedMotion = !reducedMotion;
+        syncMotionPreference();
+      });
+      motionToggle.setAttribute("aria-pressed", String(reducedMotion));
+      motionToggle.textContent = "Reduce motion: " + (reducedMotion ? "On" : "Off");
+      syncMusicPlayer();
+
+      function resizeStars() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * ratio);
+        canvas.height = Math.floor(window.innerHeight * ratio);
+        canvas.style.width = window.innerWidth + "px";
+        canvas.style.height = window.innerHeight + "px";
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        stars = Array.from({ length: Math.min(700, Math.floor(window.innerWidth * window.innerHeight / 1500)) }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          radius: Math.random() * 1.35 + .25,
+          alpha: Math.random() * .75 + .2,
+          speed: Math.random() * .009 + .002,
+          direction: Math.random() < .5 ? 1 : -1
+        }));
+        drawStars();
+      }
+
+      function drawStars() {
+        context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        stars.forEach((star) => {
+          star.alpha += star.speed * star.direction;
+          if (star.alpha > .98 || star.alpha < .14) star.direction *= -1;
+          context.globalAlpha = star.alpha;
+          context.fillStyle = Math.random() > .985 ? "#f3d49a" : "#fff8f1";
+          context.beginPath();
+          context.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+          context.fill();
+        });
+        context.globalAlpha = 1;
+        if (!reducedMotion) animationFrame = requestAnimationFrame(drawStars);
+      }
+
+      window.addEventListener("resize", resizeStars);
+      resizeStars();
+
+      const progressBar = document.querySelector("#page-progress span");
+      const progressTrack = document.getElementById("page-progress");
+      const backToTop = document.getElementById("back-to-top");
+      const chapterMenu = document.getElementById("chapter-menu");
+      let progressFrame = 0;
+
+      function updatePageProgress() {
+        progressFrame = 0;
+        const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollRange > 0 ? Math.min(100, Math.max(0, window.scrollY / scrollRange * 100)) : 0;
+        progressBar.style.width = progress + "%";
+        progressTrack.setAttribute("aria-valuenow", String(Math.round(progress)));
+        backToTop.hidden = window.scrollY < window.innerHeight * .7;
+      }
+
+      function scheduleProgressUpdate() {
+        if (!progressFrame) progressFrame = window.requestAnimationFrame(updatePageProgress);
+      }
+
+      window.addEventListener("scroll", scheduleProgressUpdate, { passive: true });
+      window.addEventListener("resize", scheduleProgressUpdate);
+      updatePageProgress();
+      backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }));
+      chapterMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => { chapterMenu.open = false; });
+      });
+
+      const revealSections = Array.from(document.querySelectorAll("main > section:not(.hero)"));
+      if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            if (entry.target.id === "origami-aurora") document.getElementById("paper-universe").classList.add("is-unfolded");
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: .12, rootMargin: "0px 0px -5% 0px" });
+        revealSections.forEach((section) => {
+          section.classList.add("section-reveal");
+          revealObserver.observe(section);
+        });
+      } else {
+        revealSections.forEach((section) => section.classList.add("is-visible"));
+        document.getElementById("paper-universe").classList.add("is-unfolded");
+      }
+
+      const intro = document.getElementById("intro");
+      document.getElementById("open-surprise").addEventListener("click", (event) => {
+        const button = event.currentTarget;
+        startMusic();
+        button.disabled = true;
+        if (!reducedMotion) showerSparks(button.getBoundingClientRect());
+        window.setTimeout(() => {
+          intro.classList.add("is-gone");
+          document.body.classList.remove("intro-open");
+          window.setTimeout(() => {
+            intro.setAttribute("aria-hidden", "true");
+            document.getElementById("home").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+            startMagicalWorld();
+            celebrate();
+          }, reducedMotion ? 0 : 650);
+        }, reducedMotion ? 0 : 250);
+      });
+
+      function showerSparks(rect) {
+        for (let i = 0; i < 38; i += 1) {
+          const spark = document.createElement("i");
+          spark.className = "spark";
+          spark.style.left = rect.left + rect.width / 2 + "px";
+          spark.style.top = rect.top + rect.height / 2 + "px";
+          spark.style.setProperty("--dx", (Math.random() * 320 - 160) + "px");
+          spark.style.setProperty("--dy", (Math.random() * 280 - 140) + "px");
+          document.body.appendChild(spark);
+          spark.addEventListener("animationend", () => spark.remove(), { once: true });
+        }
+      }
+
+      const balloonMessages = [
+        "You are precious ♥",
+        "Keep smiling!",
+        "You deserve happiness.",
+        "Never stop shining.",
+        "Sending you a virtual hug!",
+        "Your laugh makes everything brighter.",
+        "May today bring you a little magic.",
+        "You make the world lovelier."
+      ];
+      const balloonColors = [
+        ["#ed9fca", "#ffc9e6"],
+        ["#b89ce8", "#e0c8ff"],
+        ["#9a77c5", "#c5a5f2"],
+        ["#fff0df", "#fff8f1"],
+        ["#d9b4e8", "#f2d5ff"]
+      ];
+
+      function startMagicalWorld() {
+        if (magicalWorldStarted) return;
+        magicalWorldStarted = true;
+        const balloonCount = reducedMotion ? 10 : 24;
+        for (let i = 0; i < balloonCount; i += 1) createBalloon(i === 8, i);
+        if (!reducedMotion) {
+          window.setTimeout(startButterflyFlights, 1800);
+        }
+      }
+
+      function createBalloon(isSpecial, index) {
+        const balloon = document.createElement("button");
+        const color = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+        const staticBottom = 12 + (index % 5) * 15;
+        balloon.className = "balloon" + (isSpecial ? " golden" : "") + (reducedMotion ? " is-static" : "");
+        balloon.type = "button";
+        balloon.setAttribute("aria-label", isSpecial ? "Pop the golden balloon for a secret wish" : "Pop a floating balloon to reveal a sweet message");
+        const edgeOffset = 12 + Math.random() * 38;
+        const leftPosition = index % 2 === 0 ? edgeOffset : Math.max(4, window.innerWidth - 60 - edgeOffset);
+        balloon.style.setProperty("--left", leftPosition + "px");
+        balloon.style.setProperty("--duration", (32 + Math.random() * 19) + "s");
+        balloon.style.setProperty("--delay", reducedMotion ? "0s" : (-Math.random() * 23) + "s");
+        balloon.style.setProperty("--drift", (10 + Math.random() * 28) + "px");
+        balloon.style.setProperty("--static-bottom", staticBottom + "%");
+        balloon.style.setProperty("--balloon-color", color[0]);
+        balloon.style.setProperty("--balloon-glow", color[1]);
+        balloon.innerHTML = (isSpecial ? '<span class="balloon-heart" aria-hidden="true">✦</span>' : (Math.random() > .52 ? '<span class="balloon-heart" aria-hidden="true">♥</span>' : "")) + '<span class="balloon-string" aria-hidden="true"></span>';
+        balloon.addEventListener("click", () => {
+          if (balloon.classList.contains("is-popping")) return;
+          const rect = balloon.getBoundingClientRect();
+          balloon.disabled = true;
+          balloon.style.left = rect.left + "px";
+          balloon.style.bottom = (window.innerHeight - rect.bottom) + "px";
+          balloon.style.animation = "none";
+          balloon.style.transform = "none";
+          void balloon.offsetWidth;
+          balloon.style.animation = "";
+          balloon.style.removeProperty("transform");
+          balloon.classList.add("is-popping");
+          showerSparks(rect);
+          if (isSpecial) {
+            secretBalloonPopped = true;
+            showMagicMessage("A secret wish just for you: may every dream you whisper to the stars find its way to you, Chandni. ♥");
+            heartExplosion(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            celebrate();
+          } else {
+            showMagicMessage(balloonMessages[Math.floor(Math.random() * balloonMessages.length)]);
+          }
+          balloon.addEventListener("animationend", () => balloon.remove(), { once: true });
+        });
+        balloon.addEventListener("animationend", () => {
+          if (!balloon.classList.contains("is-popping")) {
+            balloon.remove();
+            if (magicalWorldStarted && !(isSpecial && secretBalloonPopped)) createBalloon(false, Math.floor(Math.random() * 24));
+          }
+        }, { once: true });
+        balloonLayer.appendChild(balloon);
+      }
+
+      function showMagicMessage(message) {
+        magicMessage.textContent = message;
+        magicMessage.classList.add("is-visible");
+        window.clearTimeout(messageTimer);
+        messageTimer = window.setTimeout(() => magicMessage.classList.remove("is-visible"), 3600);
+      }
+
+      function heartRain(count) {
+        if (reducedMotion) return;
+        const colors = ["#f6b9d1", "#e8d1ff", "#f3d49a", "#fff1f4"];
+        for (let i = 0; i < count; i += 1) {
+          const heart = document.createElement("span");
+          heart.className = "heart-rain-piece";
+          heart.setAttribute("aria-hidden", "true");
+          heart.textContent = Math.random() > .22 ? "♥" : "♡";
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.setProperty("--heart-color", colors[Math.floor(Math.random() * colors.length)]);
+          heart.style.setProperty("--heart-size", (12 + Math.random() * 17) + "px");
+          heart.style.setProperty("--heart-opacity", (.35 + Math.random() * .55).toFixed(2));
+          heart.style.setProperty("--heart-duration", (3.4 + Math.random() * 2.2) + "s");
+          heart.style.setProperty("--heart-drift", (Math.random() * 80 - 40) + "px");
+          document.body.appendChild(heart);
+          heart.addEventListener("animationend", () => heart.remove(), { once: true });
+        }
+      }
+
+      function heartExplosion(x, y) {
+        if (reducedMotion) return;
+        const colors = ["#f6b9d1", "#e8d1ff", "#f3d49a", "#fff1f4"];
+        for (let i = 0; i < 18; i += 1) {
+          const heart = document.createElement("span");
+          heart.className = "heart-rain-piece";
+          heart.setAttribute("aria-hidden", "true");
+          heart.textContent = i % 4 === 0 ? "♡" : "♥";
+          heart.style.left = x + (Math.random() * 190 - 95) + "px";
+          heart.style.top = y + (Math.random() * 70 - 35) + "px";
+          heart.style.setProperty("--heart-color", colors[i % colors.length]);
+          heart.style.setProperty("--heart-size", (14 + Math.random() * 15) + "px");
+          heart.style.setProperty("--heart-opacity", ".9");
+          heart.style.setProperty("--heart-duration", (2.3 + Math.random() * 1.1) + "s");
+          heart.style.setProperty("--heart-drift", (Math.random() * 220 - 110) + "px");
+          document.body.appendChild(heart);
+          heart.addEventListener("animationend", () => heart.remove(), { once: true });
+        }
+        heartRain(8);
+      }
+
+      function startButterflyFlights() {
+        if (!magicalWorldStarted || reducedMotion || butterflyTimer) return;
+        const butterfly = document.createElement("span");
+        const colors = ["pink", "blue", "violet"];
+        butterfly.className = "butterfly-traveler " + colors[Math.floor(Math.random() * colors.length)];
+        butterfly.setAttribute("aria-hidden", "true");
+        butterfly.textContent = "🦋";
+        butterfly.style.setProperty("--height", (12 + Math.random() * 72) + "vh");
+        butterfly.style.setProperty("--flight", (10 + Math.random() * 5) + "s");
+        butterflyLayer.appendChild(butterfly);
+        butterfly.addEventListener("animationend", () => butterfly.remove(), { once: true });
+        butterflyTimer = window.setTimeout(() => {
+          butterflyTimer = undefined;
+          startButterflyFlights();
+        }, 6500 + Math.random() * 5500);
+      }
+
+      const envelope = document.getElementById("envelope");
+      const letterButton = document.getElementById("read-letter");
+      letterButton.addEventListener("click", () => {
+        envelope.classList.add("is-open");
+        letterButton.setAttribute("aria-expanded", "true");
+        heartExplosion(window.innerWidth / 2, window.innerHeight * .42);
+      });
+
+      const photoInputs = Array.from(document.querySelectorAll(".upload-label input"));
+      const photoImages = Array.from(document.querySelectorAll("[data-photo]"));
+      const photoFrames = Array.from(document.querySelectorAll(".photo-frame"));
+      const slideshowButton = document.getElementById("start-slideshow");
+      let photoUrls = photoImages.map((image) => image.getAttribute("src"));
+      let currentSlide = 0;
+      let slideTimer;
+      const slideshow = document.getElementById("slideshow");
+      slideshowButton.disabled = photoUrls.some((url) => !url);
+
+      photoInputs.forEach((input, index) => {
+        input.addEventListener("change", () => {
+          const file = input.files && input.files[0];
+          if (!file) return;
+          if (!file.type.startsWith("image/")) {
+            input.value = "";
+            return;
+          }
+          if (photoUrls[index] && photoUrls[index].startsWith("blob:")) URL.revokeObjectURL(photoUrls[index]);
+          photoUrls[index] = URL.createObjectURL(file);
+          photoImages[index].src = photoUrls[index];
+          photoFrames[index].classList.add("has-photo");
+          slideshowButton.disabled = photoUrls.some((url) => !url);
+        });
+      });
+
+      function showSlide(index) {
+        currentSlide = (index + photoUrls.length) % photoUrls.length;
+        document.getElementById("slide-image").src = photoUrls[currentSlide];
+        document.getElementById("slide-image").alt = photoImages[currentSlide].alt;
+        document.getElementById("slide-caption").textContent = photoImages[currentSlide].closest("figure").querySelector("figcaption").textContent;
+        document.getElementById("slide-count").textContent = String(currentSlide + 1).padStart(2, "0") + "  /  " + String(photoUrls.length).padStart(2, "0");
+      }
+
+      function closeSlideshow() {
+        slideshow.classList.remove("is-active");
+        slideshow.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        window.clearInterval(slideTimer);
+      }
+
+      slideshowButton.addEventListener("click", () => {
+        if (photoUrls.some((url) => !url)) return;
+        showSlide(0);
+        slideshow.classList.add("is-active");
+        slideshow.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        slideTimer = window.setInterval(() => showSlide(currentSlide + 1), 3500);
+      });
+      document.getElementById("slide-close").addEventListener("click", closeSlideshow);
+      document.getElementById("slide-prev").addEventListener("click", () => showSlide(currentSlide - 1));
+      document.getElementById("slide-next").addEventListener("click", () => showSlide(currentSlide + 1));
+      slideshow.addEventListener("click", (event) => { if (event.target === slideshow) closeSlideshow(); });
+      document.addEventListener("keydown", (event) => {
+        if (!slideshow.classList.contains("is-active")) return;
+        if (event.key === "Escape") closeSlideshow();
+        if (event.key === "ArrowRight") showSlide(currentSlide + 1);
+        if (event.key === "ArrowLeft") showSlide(currentSlide - 1);
+      });
+
+      const answerMessage = document.getElementById("answer-message");
+      document.querySelectorAll(".answer").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (button.dataset.answer === "yes") {
+            answerMessage.textContent = "Then you already know: the world got a little brighter the day you became my friend. ♥";
+            burst(window.innerWidth / 2, window.innerHeight / 2);
+          } else {
+            answerMessage.textContent = "You make ordinary days feel softer, funnier, and more like home. I am so lucky I get to call you my friend. ✨";
+            showerSparks(button.getBoundingClientRect());
+          }
+        });
+      });
+
+      const wishes = [
+        "May every kind thing you give the world find its way back to you.",
+        "May your brave little dreams grow into beautiful realities.",
+        "May laughter find you often and stay a little longer.",
+        "May you always see yourself with the same warmth your friends see in you.",
+        "May every new beginning bring you closer to the life you imagine.",
+        "May even your ordinary days hold a small, lovely surprise.",
+        "May your heart feel light, loved, and at home wherever you are.",
+        "May you keep finding reasons to smile at the simplest things.",
+        "May the people around you remind you how wonderfully loved you are.",
+        "May this year bring you gentle days, bold adventures, and all the happiness you deserve."
+      ];
+      let previousWish = -1;
+      document.getElementById("make-wish").addEventListener("click", (event) => {
+        let nextWish = Math.floor(Math.random() * wishes.length);
+        if (wishes.length > 1 && nextWish === previousWish) nextWish = (nextWish + 1) % wishes.length;
+        previousWish = nextWish;
+        document.getElementById("wish-card").textContent = wishes[nextWish];
+        const rect = event.currentTarget.getBoundingClientRect();
+        showerSparks(rect);
+      });
+
+      const cakeButton = document.getElementById("blow-candles");
+      cakeButton.addEventListener("click", () => {
+        cakeButton.classList.add("blown");
+        cakeButton.disabled = true;
+        cakeButton.setAttribute("aria-label", "The candles are blown out");
+        document.getElementById("cake-wish").textContent = "May all your wishes come true, Chandni! ♥";
+        const rect = cakeButton.getBoundingClientRect();
+        heartExplosion(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        showerConfetti(rect);
+        celebrate();
+      });
+
+      function showerConfetti(rect) {
+        if (reducedMotion) return;
+        const colors = ["#f3d49a", "#f6b9d1", "#d7c3f5", "#fff8f1", "#a9d8c2"];
+        for (let i = 0; i < 48; i += 1) {
+          const piece = document.createElement("i");
+          piece.className = "confetti-piece";
+          piece.style.setProperty("--confetti-left", (rect.left + rect.width / 2 + (Math.random() - .5) * window.innerWidth * .65) + "px");
+          piece.style.setProperty("--confetti-top", (rect.top + Math.random() * 50) + "px");
+          piece.style.setProperty("--confetti-dx", (Math.random() * 180 - 90) + "px");
+          piece.style.setProperty("--confetti-color", colors[Math.floor(Math.random() * colors.length)]);
+          document.body.appendChild(piece);
+          piece.addEventListener("animationend", () => piece.remove(), { once: true });
+        }
+      }
+
+      const countdownElements = {
+        days: document.getElementById("count-days"),
+        hours: document.getElementById("count-hours"),
+        minutes: document.getElementById("count-minutes"),
+        seconds: document.getElementById("count-seconds")
+      };
+      const countdownNote = document.getElementById("countdown-note");
+      const newYearTarget = new Date(2027, 0, 1, 0, 0, 0).getTime();
+      let countdownTimer;
+
+      function updateCountdown() {
+        const remaining = newYearTarget - Date.now();
+        if (remaining <= 0) {
+          Object.keys(countdownElements).forEach((unit) => { countdownElements[unit].textContent = "00"; });
+          countdownNote.textContent = "2027 is here, Chandni — let's make it magical! ✨";
+          window.clearInterval(countdownTimer);
+          return;
+        }
+        const seconds = Math.floor(remaining / 1000);
+        countdownElements.days.textContent = String(Math.floor(seconds / 86400)).padStart(2, "0");
+        countdownElements.hours.textContent = String(Math.floor(seconds % 86400 / 3600)).padStart(2, "0");
+        countdownElements.minutes.textContent = String(Math.floor(seconds % 3600 / 60)).padStart(2, "0");
+        countdownElements.seconds.textContent = String(seconds % 60).padStart(2, "0");
+        countdownNote.textContent = "Good things are on their way. ♥";
+      }
+
+      updateCountdown();
+      if (newYearTarget > Date.now()) countdownTimer = window.setInterval(updateCountdown, 1000);
+
+      const mirrorAffirmations = [
+        "You are allowed to take up space and still be gentle.",
+        "Your smile has a way of making a room feel warmer.",
+        "You are more capable than your doubts let you remember.",
+        "You deserve the same kindness you give so freely.",
+        "There is no one else quite like you, and that is your magic.",
+        "You make ordinary moments feel a little more golden.",
+        "You do not need to earn your right to rest or feel proud.",
+        "The world is luckier with your light in it."
+      ];
+      let lastMirrorAffirmation = -1;
+      document.getElementById("magic-mirror").addEventListener("click", () => {
+        lastMirrorAffirmation = (lastMirrorAffirmation + 1 + Math.floor(Math.random() * (mirrorAffirmations.length - 1))) % mirrorAffirmations.length;
+        document.getElementById("mirror-message").textContent = mirrorAffirmations[lastMirrorAffirmation];
+      });
+
+      const bookMessages = {
+        smiles: "Your smile is a tiny sunrise that never asks for applause.",
+        happy: "Happiness can be a small thing: a good song, a deep breath, a friend who gets it.",
+        dreams: "Keep making room for the dreams that make your eyes light up.",
+        friendship: "The best friendships feel like being understood without needing perfect words.",
+        adventures: "There are still so many little places, laughs, and lovely surprises ahead."
+      };
+      document.querySelectorAll(".little-book").forEach((book) => {
+        book.addEventListener("click", () => {
+          document.getElementById("library-message").textContent = bookMessages[book.dataset.book];
+          document.querySelectorAll(".little-book").forEach((otherBook) => otherBook.setAttribute("aria-pressed", String(otherBook === book)));
+        });
+      });
+
+      const machineMessages = [
+        "You are somebody's favourite reason to smile.",
+        "Official reminder: you are doing better than you think.",
+        "If today is a lot, you can take it one tiny step at a time.",
+        "Your laugh deserves its own little holiday.",
+        "You make the people around you feel more at home.",
+        "Plot twist: something lovely is already on its way.",
+        "You are allowed to be proud of the quiet progress too.",
+        "Your future self is cheering for the brave you of today.",
+        "You deserve a soft evening and a snack you really like.",
+        "Even your overthinking brain deserves a little tea break.",
+        "You are a limited edition, no restock planned.",
+        "The world needs your particular kind of wonderful.",
+        "You can be a work in progress and still be a masterpiece.",
+        "Someone out there is grateful for a conversation with you.",
+        "A tiny win still counts. Please collect it.",
+        "You have survived every weird plot twist so far.",
+        "Your kindness is never wasted, even when it feels quiet.",
+        "You do not need to have it all figured out tonight.",
+        "Somewhere, a happy memory is waiting to happen.",
+        "You are not behind; you are growing at your own pace.",
+        "You deserve the good things you are always wishing for others.",
+        "Friendly forecast: a chance of unexpected giggles.",
+        "Your heart has excellent taste in being kind.",
+        "You are stronger than the version of you that gave up.",
+        "Remember to hydrate, stretch, and accept this compliment.",
+        "You bring the sparkle; the universe just handles the lighting.",
+        "Being you is already a very lovely achievement.",
+        "Sending one pocket-sized hug, valid whenever you need it."
+      ];
+      let previousMachineMessage = -1;
+      document.getElementById("generate-message").addEventListener("click", () => {
+        let next = Math.floor(Math.random() * machineMessages.length);
+        if (next === previousMachineMessage) next = (next + 1) % machineMessages.length;
+        previousMachineMessage = next;
+        document.getElementById("machine-message").textContent = machineMessages[next];
+      });
+
+      const planetMessages = {
+        Happiness: "May little joys find you in the middle of ordinary days.",
+        Success: "May your patient effort meet the opportunities it deserves.",
+        Peace: "May you find a quiet place inside yourself whenever you need one.",
+        Love: "May the love you give come back to you in a hundred gentle ways.",
+        Adventure: "May a brave little yes lead you somewhere beautiful.",
+        Dreams: "May you keep believing in the future you are building."
+      };
+      document.querySelectorAll(".dream-planet").forEach((planet) => {
+        planet.addEventListener("click", () => {
+          document.getElementById("planet-message").textContent = planetMessages[planet.dataset.planet];
+          burst(window.innerWidth / 2, window.innerHeight * .42);
+        });
+      });
+
+      document.getElementById("rain-ripple").addEventListener("click", () => {
+        const water = document.getElementById("rain-world");
+        const bubble = document.createElement("span");
+        bubble.className = "rain-bubble";
+        bubble.style.setProperty("--bubble-x", (8 + Math.random() * 82) + "%");
+        bubble.style.setProperty("--bubble-size", (11 + Math.random() * 22) + "px");
+        water.appendChild(bubble);
+        bubble.addEventListener("animationend", () => bubble.remove(), { once: true });
+        document.getElementById("rain-message").textContent = "One small ripple can travel farther than you think. ✨";
+      });
+
+      const capsuleButton = document.getElementById("capsule-button");
+      const capsuleMessage = document.getElementById("capsule-message");
+      function openTimeCapsule() {
+        capsuleMessage.textContent = "Dear future Chandni: I hope you still remember how much joy you brought into the lives around you. I hope you gave your dreams a chance, laughed often, and were gentle with yourself along the way. Wherever you are now, you are still worthy of every beautiful thing ahead. Happy New Year 2027 — this little memory was made with love. ♥";
+        capsuleButton.setAttribute("aria-expanded", "true");
+        heartExplosion(window.innerWidth / 2, window.innerHeight * .5);
+      }
+      capsuleButton.addEventListener("click", openTimeCapsule);
+      document.getElementById("open-capsule").addEventListener("click", openTimeCapsule);
+
+      const moodMessages = {
+        Happy: ["Your joy looks lovely on you. Keep a little for later, too.", "🌷 ☀ ✨"],
+        Sad: ["You do not have to turn this day around all at once. Just breathe; I am here.", "🌧 ☁ 🌱"],
+        Tired: ["Rest is not falling behind. You have done enough for this moment.", "🌙 🕯 ✿"],
+        Excited: ["Save some of that sparkle for the things you are about to make happen!", "🎉 ✨ 🌼"],
+        Dreamy: ["It is okay to wander a little in the direction of your dreams.", "☾ ✧ 🌌"]
+      };
+      document.querySelectorAll(".mood-choice").forEach((choice) => {
+        choice.addEventListener("click", () => {
+          const mood = choice.dataset.mood;
+          const garden = document.getElementById("mood-garden");
+          garden.dataset.mood = mood;
+          garden.textContent = moodMessages[mood][1];
+          document.getElementById("mood-message").textContent = moodMessages[mood][0];
+          document.querySelectorAll(".mood-choice").forEach((button) => button.setAttribute("aria-pressed", String(button === choice)));
+        });
+      });
+
+      const constellationStars = Array.from(document.querySelectorAll(".constellation-star"));
+      constellationStars.forEach((star) => {
+        star.addEventListener("click", () => {
+          star.classList.add("is-lit");
+          star.setAttribute("aria-pressed", "true");
+          const litCount = constellationStars.filter((item) => item.classList.contains("is-lit")).length;
+          const constellation = document.getElementById("constellation");
+          if (litCount === constellationStars.length) {
+            constellation.classList.add("is-complete");
+            document.getElementById("constellation-message").textContent = "A little heart in the sky, made from every bright part of our friendship. ♥";
+            celebrate();
+          } else {
+            document.getElementById("constellation-message").textContent = litCount + " of " + constellationStars.length + " stars are glowing. Keep exploring.";
+          }
+        });
+      });
+
+      const cinemaScenes = [
+        ["🌙", "Once upon a new year, a kind heart kept choosing hope."],
+        ["🦋", "A tiny brave step became a path through a beautiful garden."],
+        ["🌧️", "Even on rainy days, a friend saved a little sunshine."],
+        ["✨", "And every dream felt closer with someone cheering nearby."],
+        ["🌅", "The end credits rolled; a whole new adventure was beginning."]
+      ];
+      let cinemaScene = 0;
+      document.getElementById("cinema-next").addEventListener("click", () => {
+        cinemaScene = (cinemaScene + 1) % cinemaScenes.length;
+        document.getElementById("cinema-art").textContent = cinemaScenes[cinemaScene][0];
+        document.getElementById("cinema-caption").textContent = cinemaScenes[cinemaScene][1];
+      });
+
+      const stepMessages = [
+        "You can start small. Small beginnings are still beginnings.",
+        "Your pace is allowed to be different from everyone else's.",
+        "Growing takes time, and you are already doing it.",
+        "Keep a little hope for the days you cannot see very far.",
+        "You are worthy of the dreams that keep calling your name."
+      ];
+      document.querySelectorAll(".stair-step").forEach((step) => {
+        step.addEventListener("click", () => {
+          const index = Number(step.dataset.step);
+          document.getElementById("step-message").textContent = stepMessages[index];
+          step.classList.add("is-lit");
+        });
+      });
+
+      const radioMessages = {
+        Happiness: "On this station: a reminder to notice one small good thing today.",
+        Motivation: "You do not need to feel fearless to take the next brave step.",
+        Friendship: "Distance, busy days, and time cannot undo the good people leave in your heart.",
+        Dreams: "Keep the dream. Change the route if you need to; keep the dream."
+      };
+      document.querySelectorAll(".radio-station").forEach((station) => {
+        station.addEventListener("click", () => {
+          document.getElementById("radio-message").textContent = radioMessages[station.dataset.station];
+          document.querySelectorAll(".radio-station").forEach((button) => button.setAttribute("aria-pressed", String(button === station)));
+        });
+      });
+
+      const predictions = [
+        "A small opportunity is going to meet a very capable you.",
+        "A laugh you did not plan on is closer than you think.",
+        "A dream you have been carrying is ready for its next little step.",
+        "A kind person will remind you that you matter.",
+        "You are about to make a memory you will be glad to keep.",
+        "A peaceful moment is waiting between two busy ones.",
+        "Your next chapter has more colour than the last.",
+        "Good things are finding their way to the patient, brave you."
+      ];
+      let previousPrediction = -1;
+      document.getElementById("crystal-ball").addEventListener("click", () => {
+        let next = Math.floor(Math.random() * predictions.length);
+        if (next === previousPrediction) next = (next + 1) % predictions.length;
+        previousPrediction = next;
+        document.getElementById("crystal-message").textContent = predictions[next];
+      });
+
+      document.querySelectorAll(".paper-bird").forEach((bird, index) => {
+        bird.addEventListener("click", () => {
+          bird.classList.toggle("is-open");
+          document.getElementById("paper-message").textContent = bird.classList.contains("is-open")
+            ? (index === 0 ? "A little paper bird carrying a wish for a bright new year." : "This one is carrying a reminder: you are loved, exactly as you are.")
+            : "As you find this little world, its paper wings unfold.";
+        });
+      });
+
+      const glassMessages = {
+        smile: "Your smile brings its own light.",
+        dream: "Let the dream be bigger than the doubt.",
+        shine: "You do not need permission to shine.",
+        peace: "May you find a quiet breath when the day feels loud.",
+        friend: "Your friendship is a very lovely place to land.",
+        hope: "There is still so much good waiting to surprise you."
+      };
+      document.querySelectorAll(".glass-pane").forEach((pane) => {
+        pane.addEventListener("click", () => {
+          document.getElementById("glass-message").textContent = glassMessages[pane.dataset.pane];
+        });
+      });
+
+      const floorMessages = {
+        Happiness: "Doors opening on a pocketful of reasons to smile.",
+        Dreams: "Doors opening on a future you are brave enough to imagine.",
+        Memories: "Doors opening on every little laugh worth keeping.",
+        Future: "Doors opening on a year with room for new beginnings."
+      };
+      let elevatorTimer;
+      document.querySelectorAll(".elevator-floor").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.getElementById("elevator-display").textContent = "Floor · " + button.dataset.floor;
+          document.getElementById("elevator-message").textContent = floorMessages[button.dataset.floor];
+          const elevator = document.getElementById("elevator");
+          elevator.classList.add("is-open");
+          window.clearTimeout(elevatorTimer);
+          elevatorTimer = window.setTimeout(() => elevator.classList.remove("is-open"), 1400);
+        });
+      });
+
+      const seasons = {
+        Spring: ["🌸　☀　🌱", "You can begin again, in your own season."],
+        Summer: ["☀　🌻　🦋", "Let yourself enjoy the bright days you worked for."],
+        Autumn: ["🍂　🍁　🌾", "Let go of what is heavy; keep what helps you grow."],
+        Winter: ["❄　☾　✨", "Even in stillness, something lovely is taking shape."]
+      };
+      document.querySelectorAll(".season-choice").forEach((button) => {
+        button.addEventListener("click", () => {
+          const season = button.dataset.season;
+          const scene = document.getElementById("season-scene");
+          scene.dataset.season = season;
+          scene.textContent = seasons[season][0];
+          document.getElementById("season-message").textContent = seasons[season][1];
+        });
+      });
+
+      const islandMessages = {
+        Laughter: "This island has a pocketful of silly stories saved for you.",
+        Courage: "A brave heart can be nervous and still take the first step.",
+        Calm: "Take one slow breath. This little island is in no hurry.",
+        Adventure: "A new favourite memory might be just around the bend."
+      };
+      document.querySelectorAll(".dream-island").forEach((island) => {
+        island.addEventListener("click", () => {
+          document.getElementById("island-message").textContent = islandMessages[island.dataset.island];
+        });
+      });
+
+      const portalScenes = [
+        ["#ba8bdb", "A lavender world, where gentle thoughts bloom."],
+        ["#ee91bc", "A rose-pink world, filled with warm little hellos."],
+        ["#76c9be", "A mint-green world, with room to breathe and begin."],
+        ["#e8bc69", "A golden world, where your quiet wins shine."],
+        ["#8aa9e6", "A blue world, calm as a good deep breath."]
+      ];
+      let portalScene = -1;
+      document.getElementById("portal-next").addEventListener("click", () => {
+        portalScene = (portalScene + 1) % portalScenes.length;
+        const portal = document.getElementById("color-portal");
+        portal.style.setProperty("--portal-color", portalScenes[portalScene][0]);
+        portal.style.filter = "hue-rotate(" + (portalScene * 42) + "deg)";
+        document.getElementById("portal-message").textContent = portalScenes[portalScene][1];
+      });
+
+      const shadowScenes = [
+        ["♟　♟", "One friend noticed. One friend stayed. A little light appeared."],
+        ["♟　☼", "Together they found a lantern on the path through the dark."],
+        ["☾　♟", "They laughed at the shadows until the shadows looked like stars."],
+        ["♟　♟", "And wherever the road went next, neither had to walk alone."]
+      ];
+      let shadowScene = 0;
+      document.getElementById("shadow-next").addEventListener("click", () => {
+        shadowScene = (shadowScene + 1) % shadowScenes.length;
+        const stage = document.getElementById("shadow-stage");
+        stage.dataset.scene = String(shadowScene % 3);
+        document.getElementById("shadow-figures").textContent = shadowScenes[shadowScene][0];
+        document.getElementById("shadow-message").textContent = shadowScenes[shadowScene][1];
+      });
+
+      const weatherReports = {
+        Sunny: ["☀", "A bright patch is moving in. Let it find you."],
+        Rainy: ["🌧", "Rainy days pass, and even the quiet ones help things grow."],
+        Starry: ["🌙", "Clear skies tonight, with a chance of one very good dream."],
+        Breezy: ["🍃", "A fresh little change is on the way. Let it surprise you."]
+      };
+      document.querySelectorAll(".weather-choice").forEach((button) => {
+        button.addEventListener("click", () => {
+          const weather = button.dataset.weather;
+          const scene = document.getElementById("weather-scene");
+          scene.dataset.weather = weather;
+          scene.textContent = weatherReports[weather][0];
+          document.getElementById("weather-message").textContent = weatherReports[weather][1];
+        });
+      });
+
+      const puzzleTiles = Array.from(document.querySelectorAll(".puzzle-tile"));
+      puzzleTiles.forEach((tile) => {
+        tile.addEventListener("click", () => {
+          if (tile.classList.contains("is-lit")) return;
+          tile.classList.add("is-lit");
+          tile.setAttribute("aria-pressed", "true");
+          const lit = puzzleTiles.filter((piece) => piece.classList.contains("is-lit")).length;
+          if (lit === puzzleTiles.length) {
+            document.getElementById("puzzle-art").textContent = "A little heart made from all your light. ♥";
+            celebrate();
+          } else {
+            document.getElementById("puzzle-art").textContent = lit + " / " + puzzleTiles.length + " pieces of light";
+          }
+        });
+      });
+
+      document.querySelectorAll(".award").forEach((award) => {
+        award.addEventListener("click", () => {
+          document.getElementById("award-message").textContent = award.dataset.award;
+          showerSparks(award.getBoundingClientRect());
+        });
+      });
+
+      const chapterLines = Array.from(document.querySelectorAll(".chapter-line"));
+      const chapterButton = document.getElementById("unlock-chapter");
+      let unlockedLines = 0;
+      chapterButton.addEventListener("click", () => {
+        if (unlockedLines >= chapterLines.length) return;
+        chapterLines[unlockedLines].classList.add("is-revealed");
+        chapterLines[unlockedLines].removeAttribute("aria-hidden");
+        unlockedLines += 1;
+        document.getElementById("chapter-progress").textContent = unlockedLines === chapterLines.length
+          ? "The whole little chapter is yours. Happy New Year, Chandni. ♥"
+          : unlockedLines + " of " + chapterLines.length + " lines unlocked.";
+        if (unlockedLines === chapterLines.length) {
+          chapterButton.textContent = "Chapter unlocked ♥";
+          chapterButton.disabled = true;
+          heartExplosion(window.innerWidth / 2, window.innerHeight * .45);
+        }
+      });
+
+      document.querySelectorAll("[data-secret]").forEach((secret) => {
+        secret.addEventListener("click", () => {
+          showMagicMessage(secret.dataset.secret);
+          showerSparks(secret.getBoundingClientRect());
+        });
+      });
+
+      document.getElementById("celebrate").addEventListener("click", celebrate);
+
+      function celebrate() {
+        if (reducedMotion) return;
+        for (let i = 0; i < 7; i += 1) {
+          window.setTimeout(() => burst(window.innerWidth * (.15 + Math.random() * .7), window.innerHeight * (.2 + Math.random() * .46)), i * 230);
+        }
+      }
+
+      function burst(x, y) {
+        if (reducedMotion) return;
+        const colors = ["#f3d49a", "#f6b9d1", "#d7c3f5", "#fff8f1"];
+        for (let i = 0; i < 38; i += 1) {
+          const angle = Math.PI * 2 * i / 38;
+          const speed = 1.4 + Math.random() * 3.8;
+          const particle = document.createElement("i");
+          particle.className = "firework";
+          particle.style.left = x + "px";
+          particle.style.top = y + "px";
+          particle.style.color = colors[i % colors.length];
+          document.body.appendChild(particle);
+          let px = x;
+          let py = y;
+          let vx = Math.cos(angle) * speed;
+          let vy = Math.sin(angle) * speed;
+          let age = 0;
+          const timer = window.setInterval(() => {
+            px += vx;
+            py += vy;
+            vy += .035;
+            age += 1;
+            particle.style.transform = "translate(" + (px - x) + "px, " + (py - y) + "px)";
+            particle.style.opacity = String(1 - age / 52);
+            if (age > 52) {
+              window.clearInterval(timer);
+              particle.remove();
+            }
+          }, 16);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
